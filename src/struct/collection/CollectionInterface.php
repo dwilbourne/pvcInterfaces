@@ -6,8 +6,7 @@ namespace pvc\interfaces\struct\collection;
 
 use Countable;
 use Iterator;
-use pvc\interfaces\struct\types\id\IdTypeInterface;
-use pvc\interfaces\struct\types\value\ValTesterInterface;
+use pvc\interfaces\validator\ValTesterInterface;
 
 /**
  * Class CollectionInterface.
@@ -25,7 +24,7 @@ use pvc\interfaces\struct\types\value\ValTesterInterface;
  * @template ElementType
  * @extends Iterator<ElementType>
  */
-interface CollectionInterface extends Iterator, Countable, IdTypeInterface
+interface CollectionInterface extends Iterator, Countable
 {
     /**
      * @param ?callable $comparator
