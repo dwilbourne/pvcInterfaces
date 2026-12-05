@@ -64,8 +64,6 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeSearchableInterfa
      */
     public function dehydrate(): TreenodeDtoInterface;
 
-    public function isInitialized(): bool;
-
     /**
      * There is no setNodeId method, nodes are hydrated such that all
      * required properties are set simultaneously
