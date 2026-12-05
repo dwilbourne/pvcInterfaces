@@ -10,9 +10,7 @@ declare(strict_types=1);
 namespace pvc\interfaces\struct\tree\tree;
 
 use pvc\interfaces\struct\collection\CollectionInterface;
-use pvc\interfaces\struct\tree\dto\TreenodeDtoCollectionInterface;
 use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
-use pvc\interfaces\struct\tree\node\TreenodeCollectionInterface;
 use pvc\interfaces\struct\tree\node\TreenodeInterface;
 
 /**
@@ -51,18 +49,13 @@ interface TreeInterface
      */
     public function initialize($treeId): void;
 
-    /**
-     * makeNode
-     * @return NodeType
-     * returns a new node that has this tree as its tree reference
-     */
-    public function makeNode(): TreenodeInterface;
 
     /**
-     * addNode puts a node into the tree's list of nodes.
-     * @param NodeType $node
+     * addNode puts a new node into the tree using the data from the dto.
+     *
+     * @param TreenodeDtoInterface<NodeIdType, TreeIdType>  $dto
      */
-    public function addNode(TreenodeInterface $node): void;
+    public function addNode(TreenodeDtoInterface $dto): void;
 
     /**
      * @function deleteNode
