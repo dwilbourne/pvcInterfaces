@@ -16,12 +16,12 @@ interface TreenodeCoreInterface extends HasNodeIdInterface
 {
     /**
      * getParentId
-     * @return NodeIdType|null
+     * @return ?NodeIdType
      */
     public function getParentId();
 
     /**
-     * @return TreeIdType|null
+     * @return ?TreeIdType
      */
     public function getTreeId();
 
