@@ -32,15 +32,26 @@ interface CollectionInterface extends Iterator, Countable
      * exist.  There is no sensible return value that indicates the operation failed.
      *
      * @param TKey $key
-     * @return ElementType
+     * @return ?ElementType
      */
-    public function getElement($key): mixed;
+    public function getElement($key);
 
     /**
      * @function getElements returns an array of all the elements in the list, keys are preserved.
      * @return array<ElementType>
      */
     public function getElements(): array;
+
+    /**
+     * @param  array<TKey, ElementType>  $elements
+     * @return void
+     */
+    public function hydrate(array $elements): void;
+
+    /**
+     * @return array<TKey, ElementType>
+     */
+    public function dehydrate(): array;
 
     /**
      * @function findElementKey returns the key of the first element in the collection where the ValTester
