@@ -53,7 +53,7 @@ interface CollectionInterface extends Iterator, Countable
      * @function findElementKey returns the key of the first element in the collection where the ValTester
      * argument returns true when applied to the element.  Returns null if the element is not found in the collection.
      *
-     * @param ValTesterInterface $valTester
+     * @param ValTesterInterface<TKey> $valTester
      * @return TKey|null
      */
     public function findElementKey(ValTesterInterface $valTester);
@@ -71,7 +71,7 @@ interface CollectionInterface extends Iterator, Countable
      * argument returns true when applied to the element. Returns an empty array when no element in the
      * collection passes the test.
      *
-     * @param ValTesterInterface $valTester
+     * @param ValTesterInterface<TKey> $valTester
      * @return array<TKey>
      */
     public function findElementKeys(ValTesterInterface $valTester): array;

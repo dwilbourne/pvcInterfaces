@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\tree\tree;
 
+use pvc\interfaces\struct\collection\CollectionInterface;
 use pvc\interfaces\struct\tree\dto\TreenodeDtoCollectionInterface;
 use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
 use pvc\interfaces\struct\tree\node\TreenodeCollectionInterface;
@@ -81,15 +82,15 @@ interface TreeInterface
 
     /**
      * dehydrate
-     * @return TreenodeDtoCollectionInterface<NodeIdType, TreeIdType>
+     * @return CollectionInterface<NodeIdType, TreenodeDtoInterface<NodeIdType, TreeIdType>>
      */
-    public function dehydrate(): TreenodeDtoCollectionInterface;
+    public function dehydrate(): CollectionInterface;
 
     /**
      * @function getNodes
-     * @return TreenodeCollectionInterface<NodeIdType, NodeType>
+     * @return CollectionInterface<NodeIdType, NodeType>
      */
-    public function getNodeCollection(): TreenodeCollectionInterface;
+    public function getNodeCollection(): CollectionInterface;
 
     /**
      * @function getNode returns the node in the tree whose id is $nodeid or null if there is no such node.

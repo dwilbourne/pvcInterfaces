@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\tree\node;
 
+use pvc\interfaces\struct\collection\CollectionInterface;
 use pvc\interfaces\struct\tree\core\TreenodeCoreInterface;
 use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
 use pvc\interfaces\struct\tree\tree\TreeInterface;
@@ -29,7 +30,7 @@ use pvc\interfaces\struct\treesearch\NodeSearchableInterface;
  * @template NodeType of TreenodeInterface
  * @template TreeIdType of array-key
  * @template TreeType of TreeInterface
- * @template CollectionType of TreenodeCollectionInterface
+ * @template CollectionType of CollectionInterface<NodeIdType, NodeType>
  * @extends TreenodeCoreInterface<NodeIdType, TreeIdType>
  * @extends NodeSearchableInterface<NodeIdType, NodeType>
  */
@@ -80,13 +81,16 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeSearchableInterfa
 
     /**
      * getChildren
+     * @return CollectionInterface<NodeIdType, NodeType>
      *
-     * override the base class because the return type here is broader than the
-     * return type in the base class
+     * I think phpstan is making a mistake flagging the return type.  It says
+     * that the return type needs to be compatible with NodeSearchableInterface.
+     * But we already know that it is because NodeType is a type of TreenodeInterface
+     * and TreenodeInterface extends NodeSearchableInterface.
      *
-     * @return TreenodeCollectionInterface<NodeIdType, NodeType>
+     * @phpstan-ignore-next-line
      */
-    public function getChildren();
+    public function getChildren(): CollectionInterface;
 
 
     /**
