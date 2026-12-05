@@ -21,13 +21,6 @@ use pvc\interfaces\validator\ValTesterInterface;
 interface CollectionInterface extends Iterator, Countable
 {
     /**
-     * @param ?callable $comparator
-     *
-     * @return void
-     */
-    public function setComparator($comparator): void;
-
-    /**
      * @function isEmpty
      * @return bool
      */
