@@ -51,6 +51,7 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeSearchableInterfa
     /**
      * hydrate
      * @param  TreenodeDtoInterface<NodeIdType, TreeIdType>  $dto
+     * @param TreeInterface<NodeIdType, NodeType, TreeIdType, TreeType>
      *
      * sets all required properties in the node and ensures data in the dto
      * is consistent with data already in the tree
