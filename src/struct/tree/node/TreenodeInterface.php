@@ -154,7 +154,7 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeSearchableInterfa
     public function getChild($nodeId);
 
     /**
-     * @return CollectionType
+     * @return CollectionType|NodeType
      */
     public function getSiblings();
 
