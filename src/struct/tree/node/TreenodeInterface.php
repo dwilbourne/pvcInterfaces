@@ -52,11 +52,12 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeSearchableInterfa
      * hydrate
      * @param  TreenodeDtoInterface<NodeIdType, TreeIdType>  $dto
      *
-     * should set all required properties in the node
+     * sets all required properties in the node and ensures data in the dto
+     * is consistent with data already in the tree
      *
      * @return void
      */
-    public function hydrate(TreenodeDtoInterface $dto): void;
+    public function hydrate(TreenodeDtoInterface $dto, TreeInterface $tree): void;
 
     /**
      * dehydrate
