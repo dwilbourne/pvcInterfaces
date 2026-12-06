@@ -33,7 +33,7 @@ interface TreeInterface
 {
     /**
      * getTreeId
-     * @return TreeIdType
+     * @return TreeIdType|null
      */
     public function getTreeId();
 
@@ -96,7 +96,7 @@ interface TreeInterface
      * @function getRoot
      * @return   NodeType|null
      */
-    public function getRoot();
+    public function getRoot(): TreenodeInterface|null;
 
     /**
      * rootTest
