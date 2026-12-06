@@ -75,9 +75,9 @@ interface TreeInterface
 
     /**
      * dehydrate
-     * @return CollectionInterface<NodeIdType, TreenodeDtoInterface<NodeIdType, TreeIdType>>
+     * @return array<NodeIdType, TreenodeDtoInterface<NodeIdType, TreeIdType>>
      */
-    public function dehydrate(): CollectionInterface;
+    public function dehydrate(): array;
 
     /**
      * @function getNodes
