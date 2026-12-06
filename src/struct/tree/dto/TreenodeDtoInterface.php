@@ -14,26 +14,8 @@ use pvc\interfaces\struct\tree\core\TreenodeCoreInterface;
 interface TreenodeDtoInterface extends TreenodeCoreInterface
 {
     /**
-     * setNodeId
-     * @param NodeIdType $nodeId
-     *
+     * @param  array{nodeId:NodeIdType, parentid:NodeIdType|null, treeId:TreeIdType}  $dtoArray
      * @return void
      */
-    public function setNodeId($nodeId): void;
-
-    /**
-     * setParentId
-     * @param NodeIdType|null $parentId
-     *
-     * @return void
-     */
-    public function setParentId($parentId = null): void;
-
-    /**
-     * setTreeId
-     * @param TreeIdType $treeId
-     *
-     * @return void
-     */
-    public function setTreeId($treeId): void;
+    public function hydrate(array $dtoArray): void;
 }
