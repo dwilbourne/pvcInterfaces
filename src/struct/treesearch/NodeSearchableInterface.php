@@ -31,7 +31,7 @@ interface NodeSearchableInterface extends HasNodeIdInterface
 
     /**
      * getChildren
-     * @return CollectionInterface<NodeIdType, NodeSearchableInterface<NodeIdType, NodeType>>
+     * @return CollectionInterface<NodeIdType, NodeType>
      */
     public function getChildren();
 
