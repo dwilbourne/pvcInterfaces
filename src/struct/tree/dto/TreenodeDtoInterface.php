@@ -14,7 +14,7 @@ use pvc\interfaces\struct\tree\core\TreenodeCoreInterface;
 interface TreenodeDtoInterface extends TreenodeCoreInterface
 {
     /**
-     * @param  array{nodeId:NodeIdType, parentid:NodeIdType|null, treeId:TreeIdType}  $dtoArray
+     * @param  array{nodeId:NodeIdType, parentId:NodeIdType|null, treeId:TreeIdType}  $dtoArray
      * @return void
      */
     public function hydrate(array $dtoArray): void;

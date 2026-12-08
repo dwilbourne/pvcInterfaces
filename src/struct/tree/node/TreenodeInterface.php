@@ -87,8 +87,6 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeSearchableInterfa
      * that the return type needs to be compatible with NodeSearchableInterface.
      * But we already know that it is because NodeType is a type of TreenodeInterface
      * and TreenodeInterface extends NodeSearchableInterface.
-     *
-     * @phpstan-ignore-next-line
      */
     public function getChildren(): CollectionInterface;
 
