@@ -17,7 +17,7 @@ namespace pvc\interfaces\struct\tree\core;
  * which is returned by getNodeId.  They implement TreenodeCoreInterface, which
  * extends this interface.
  *
- * TreenodeInterface extends HasNodeIdInterface and NodeSearchableInterface.
+ * TreenodeInterface extends TreenodeCoreInterface and NodeSearchableInterface.
  *
  *
  */
