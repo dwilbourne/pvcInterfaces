@@ -5,10 +5,7 @@ namespace pvc\interfaces\err;
 interface XCodeInterface
 {
     /**
-     * by convention, codes are prefixed with the composer vendor name, package name, and, optionally,
-     * a subpackage name prior to the numeric portion of the text.
-     *
-     * An example would be pvc_frmtr_0001
+     * returns a text string describing the code
      */
     public function code(): string;
 

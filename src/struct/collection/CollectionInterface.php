@@ -38,7 +38,8 @@ interface CollectionInterface extends Iterator, Countable
 
     /**
      * @function getElements returns an array of all the elements in the list, keys are preserved.
-     * @return array<ElementType>
+     * If this is an indexed collection, the elements in the array are in order
+     * @return array<TKey, ElementType>
      */
     public function getElements(): array;
 
