@@ -21,13 +21,13 @@ interface SearchInterface extends Iterator
      * initialize
      * @param NodeType|null $startNode
      */
-    public function initialize(mixed $startNode = null): void;
+    // public function initialize(mixed $startNode = null): void;
 
     /**
      * isInitialized
      * @return bool
      */
-    public function isInitialized(): bool;
+    // public function isInitialized(): bool;
 
     /**
      * getNodes
