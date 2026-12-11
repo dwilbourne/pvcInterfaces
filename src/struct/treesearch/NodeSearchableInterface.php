@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\treesearch;
 
-use pvc\interfaces\struct\collection\CollectionInterface;
 use pvc\interfaces\struct\tree\core\HasNodeIdInterface;
 
 /**
@@ -30,9 +29,9 @@ interface NodeSearchableInterface extends HasNodeIdInterface
     public function getParent();
 
     /**
-     * getChildren
-     * @return CollectionInterface<NodeIdType, NodeType>
+     * getChildrenArray
+     * @return array<NodeIdType, NodeType>
      */
-    public function getChildren();
+    public function getChildrenArray();
 
 }
