@@ -12,7 +12,7 @@ use pvc\interfaces\struct\collection\CollectionInterface;
 use pvc\interfaces\struct\tree\core\TreenodeCoreInterface;
 use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
 use pvc\interfaces\struct\tree\tree\TreeInterface;
-use pvc\interfaces\struct\treesearch\NodeSearchableInterface;
+use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
 
 /**
  * Interface TreenodeInterface defines the basic operations for a generic tree node.
@@ -32,9 +32,9 @@ use pvc\interfaces\struct\treesearch\NodeSearchableInterface;
  * @template TreeType of TreeInterface
  * @template CollectionType of CollectionInterface<NodeIdType, NodeType>
  * @extends TreenodeCoreInterface<NodeIdType, TreeIdType>
- * @extends NodeSearchableInterface<NodeIdType, NodeType>
+ * @extends NodeVisitableInterface<NodeIdType, NodeType>
  */
-interface TreenodeInterface extends TreenodeCoreInterface, NodeSearchableInterface
+interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterface
 {
     /**
      * methods necessary to implement the basic rules of creating and using
