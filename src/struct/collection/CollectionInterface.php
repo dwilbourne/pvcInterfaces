@@ -136,8 +136,8 @@ interface CollectionInterface extends Iterator, Countable
 
     /**
      * @param callable $callback
-     * @return CollectionInterface<TKey, ElementType>
+     * @return bool
      */
-    public function filter($callback): CollectionInterface;
+    public function setAcceptCallback($callback): bool;
 
 }
