@@ -11,5 +11,5 @@ interface FactoryInterface
      * create
      * @return Type
      */
-    public function create();
+    public function create(...$args);
 }
