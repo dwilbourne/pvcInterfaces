@@ -134,4 +134,10 @@ interface CollectionInterface extends Iterator, Countable
      */
     public function getLast(): mixed;
 
+    /**
+     * @param callable $callback
+     * @return CollectionInterface<TKey, ElementType>
+     */
+    public function filter($callback): CollectionInterface;
+
 }
