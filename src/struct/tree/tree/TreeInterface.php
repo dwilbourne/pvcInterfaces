@@ -67,11 +67,12 @@ interface TreeInterface
 
     /**
      * hydrate
-     * @param  CollectionInterface<NodeIdType, TreenodeDtoInterface<NodeIdType, TreeIdType>>  $dtoArray
+     *
+     * @param  CollectionInterface<NodeIdType, TreenodeDtoInterface<NodeIdType, TreeIdType>>  $dtoCollection
      *
      * @return void
      */
-    public function hydrate(CollectionInterface $dtoArray): void;
+    public function hydrate(CollectionInterface $dtoCollection): void;
 
     /**
      * dehydrate
