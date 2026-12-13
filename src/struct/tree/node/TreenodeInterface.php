@@ -42,34 +42,21 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
      */
 
     /**
-     * setTree
-     * @param  TreeInterface<NodeIdType, NodeType, TreeIdType, TreeType>  $tree
-     * @return void
-     */
-    public function setTree(TreeInterface $tree): void;
-
-    /**
-     * hydrate
-     * @param  TreenodeDtoInterface<NodeIdType, TreeIdType>  $dto
-     * @param TreeInterface<NodeIdType, NodeType, TreeIdType, TreeType> $tree
-     *
-     * sets all required properties in the node and ensures data in the dto
-     * is consistent with data already in the tree
-     *
-     * @return void
-     */
-    public function hydrate(TreenodeDtoInterface $dto, TreeInterface $tree): void;
-
-    /**
      * dehydrate
      * @return TreenodeDtoInterface<NodeIdType, TreeIdType>
      */
     public function dehydrate(): TreenodeDtoInterface;
 
     /**
-     * There is no setNodeId method, nodes are hydrated such that all
-     * required properties are set simultaneously
+     * there is no hydrate method, nodes are created in a hydrated state
      */
+
+    /**
+     * There is no setNodeId method, nodes are created such that all
+     * required properties are set simultaneously
+     * @return NodeIdType
+     */
+    public function getNodeId();
 
     /**
      * @param NodeIdType|null $parentId
@@ -80,13 +67,13 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
     public function setParent($parentId): void;
 
     /**
+     * @return NodeType|null
+     */
+    public function getParent(): ?TreenodeInterface;
+
+    /**
      * getChildren
-     * @return CollectionInterface<NodeIdType, NodeType>
-     *
-     * I think phpstan is making a mistake flagging the return type.  It says
-     * that the return type needs to be compatible with NodeSearchableInterface.
-     * But we already know that it is because NodeType is a type of TreenodeInterface
-     * and TreenodeInterface extends NodeSearchableInterface.
+     * @return CollectionType
      */
     public function getChildren(): CollectionInterface;
 
