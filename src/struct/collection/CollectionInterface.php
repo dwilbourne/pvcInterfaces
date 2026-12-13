@@ -4,21 +4,20 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\collection;
 
-use Countable;
 use Iterator;
 use pvc\interfaces\validator\ValTesterInterface;
 
 /**
  * Class CollectionInterface.
  *
- * These interfaces (and their implementations) are written using phpstan generics.  If you use these data
- * structures, you should consider using phpstan as part of testing your code to ensure type safety.
- *
  * @template TKey of array-key
  * @template ElementType
  * @extends Iterator<ElementType>
+ *
+ * also "kind of implements Countable".  There are two methods: countFiltered
+ * and countUnfiltered.
  */
-interface CollectionInterface extends Iterator, Countable
+interface CollectionInterface extends Iterator
 {
     /**
      * @function isEmpty
@@ -139,5 +138,8 @@ interface CollectionInterface extends Iterator, Countable
      * @return void
      */
     public function setAcceptCallback($callback): void;
+
+    public function countUnfiltered(): int;
+    public function countFiltered(): int;
 
 }
