@@ -43,21 +43,6 @@ interface TreeInterface
     public function isEmpty(): bool;
 
     /**
-     * @param TreeIdType $treeId
-     * @return void
-     * initializes the tree so it is ready to use
-     */
-    public function initialize($treeId): void;
-
-
-    /**
-     * addNode puts a new node into the tree using the data from the dto.
-     *
-     * @param TreenodeDtoInterface<NodeIdType, TreeIdType>  $dto
-     */
-    public function addNode(TreenodeDtoInterface $dto): void;
-
-    /**
      * @function deleteNode
      * @param NodeIdType $nodeId
      * @param bool $deleteBranchOK
