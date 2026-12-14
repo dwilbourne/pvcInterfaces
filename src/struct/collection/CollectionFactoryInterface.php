@@ -2,13 +2,9 @@
 
 namespace pvc\interfaces\struct\collection;
 
-/**
- * @template CollectionType of CollectionInterface
- */
+use ArrayIterator;
+
 interface CollectionFactoryInterface
 {
-    /**
-     * @return CollectionType
-     */
-    public function create(): CollectionInterface;
+    public function create(?ArrayIterator $iterator = null): CollectionInterface;
 }
