@@ -28,7 +28,6 @@ use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
  * @template NodeType of TreenodeInterface
  * @template TreeIdType of array-key
  * @template TreeType of TreeInterface
- * @template CollectionType of CollectionInterface
  * @extends TreenodeCoreInterface<NodeIdType, TreeIdType>
  * @extends NodeVisitableInterface<NodeIdType, NodeType>
  */
@@ -72,7 +71,7 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
     /**
      * getChildren
      *
-     * @return CollectionType
+     * @return CollectionInterface<NodeIdType, NodeType>
      */
     public function getChildren(): CollectionInterface;
 
@@ -140,7 +139,7 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
     public function getChild($nodeId);
 
     /**
-     * @return CollectionType|NodeType
+     * @return CollectionInterface<NodeIdType, NodeType>|NodeType
      */
     public function getSiblings();
 

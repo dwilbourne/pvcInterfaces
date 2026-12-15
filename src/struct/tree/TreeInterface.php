@@ -26,7 +26,6 @@ use pvc\interfaces\struct\collection\CollectionInterface;
  * @template NodeType of TreenodeInterface
  * @template TreeIdType of array-key
  * @template TreeType of TreeInterface
- * @template CollectionType of CollectionInterface
  */
 interface TreeInterface
 {
@@ -67,7 +66,7 @@ interface TreeInterface
 
     /**
      * @function getNodes
-     * @return CollectionType
+     * @return CollectionInterface<NodeIdType, NodeType>
      */
     public function getNodeCollection(): CollectionInterface;
 
