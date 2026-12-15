@@ -7,11 +7,9 @@
 
 declare(strict_types=1);
 
-namespace pvc\interfaces\struct\tree\tree;
+namespace pvc\interfaces\struct\tree;
 
 use pvc\interfaces\struct\collection\CollectionInterface;
-use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
-use pvc\interfaces\struct\tree\node\TreenodeInterface;
 
 /**
  * Interface TreeInterface defines the operations common to trees
@@ -53,7 +51,7 @@ interface TreeInterface
     /**
      * hydrate
      *
-     * @param  array<NodeIdType, TreenodeDtoInterface<NodeIdType, TreeIdType>>  $dtoArray
+     * @param  TreenodeDtoInterface  $dtoArray
      *
      * @return void
      */
@@ -61,7 +59,8 @@ interface TreeInterface
 
     /**
      * dehydrate
-     * @return array<NodeIdType, TreenodeDtoInterface<NodeIdType, TreeIdType>>
+     *
+     * @return TreenodeDtoInterface
      */
     public function dehydrate(): array;
 
@@ -73,20 +72,23 @@ interface TreeInterface
 
     /**
      * @function getNode returns the node in the tree whose id is $nodeid or null if there is no such node.
+     *
      * @param NodeIdType $nodeId
-     * @return NodeType|null
+     *
+     * @return TreenodeInterface|null
      */
     public function getNode($nodeId): TreenodeInterface|null;
 
     /**
      * @function getRoot
-     * @return   NodeType|null
+     * @return   TreenodeInterface|null
      */
     public function getRoot(): TreenodeInterface|null;
 
     /**
      * rootTest
-     * @param  NodeType |TreenodeDtoInterface<NodeIdType, TreeIdType>  $node
+     *
+     * @param  TreenodeInterface |TreenodeDtoInterface<NodeIdType, TreeIdType>  $node
      *
      * @return bool
      */

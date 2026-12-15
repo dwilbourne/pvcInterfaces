@@ -1,6 +1,6 @@
 <?php
 
-namespace pvc\interfaces\struct\tree\dto;
+namespace pvc\interfaces\struct\tree;
 
 interface TreenodeDtoCollectionInterface
 {

@@ -5,8 +5,8 @@ namespace pvc\interfaces\html\dom;
 use pvc\interfaces\html\content_model\ContentModelInterface;
 use pvc\interfaces\html\element\ElementInterface;
 use pvc\interfaces\struct\collection\IndexedElementInterface;
-use pvc\interfaces\struct\tree\node\TreenodeInterface;
-use pvc\interfaces\struct\tree\tree\TreeInterface;
+use pvc\interfaces\struct\tree\TreeInterface;
+use pvc\interfaces\struct\tree\TreenodeInterface;
 
 /**
  * ElementInterface refers to html elements,

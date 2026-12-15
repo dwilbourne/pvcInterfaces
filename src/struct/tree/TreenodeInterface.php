@@ -6,12 +6,10 @@
 
 declare(strict_types=1);
 
-namespace pvc\interfaces\struct\tree\node;
+namespace pvc\interfaces\struct\tree;
 
 use pvc\interfaces\struct\collection\CollectionInterface;
 use pvc\interfaces\struct\tree\core\TreenodeCoreInterface;
-use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
-use pvc\interfaces\struct\tree\tree\TreeInterface;
 use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
 
 /**
@@ -73,7 +71,8 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
 
     /**
      * getChildren
-     * @return CollectionType
+     *
+     * @return CollectionInterface
      */
     public function getChildren(): CollectionInterface;
 
@@ -141,7 +140,7 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
     public function getChild($nodeId);
 
     /**
-     * @return CollectionType|NodeType
+     * @return CollectionInterface|NodeType
      */
     public function getSiblings();
 
