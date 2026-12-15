@@ -26,6 +26,8 @@ use pvc\interfaces\struct\collection\CollectionInterface;
  * @template NodeType of TreenodeInterface
  * @template TreeIdType of array-key
  * @template TreeType of TreeInterface
+ * @template DtoType of TreenodeDtoInterface
+ * @template CollectionType of CollectionInterface
  */
 interface TreeInterface
 {
@@ -51,7 +53,7 @@ interface TreeInterface
     /**
      * hydrate
      *
-     * @param  TreenodeDtoInterface  $dtoArray
+     * @param  array<DtoType>  $dtoArray
      *
      * @return void
      */
@@ -60,13 +62,13 @@ interface TreeInterface
     /**
      * dehydrate
      *
-     * @return TreenodeDtoInterface
+     * @return array<NodeIdType, DtoType>
      */
     public function dehydrate(): array;
 
     /**
      * @function getNodes
-     * @return CollectionInterface<NodeIdType, NodeType>
+     * @return CollectionType
      */
     public function getNodeCollection(): CollectionInterface;
 
@@ -75,20 +77,20 @@ interface TreeInterface
      *
      * @param NodeIdType $nodeId
      *
-     * @return TreenodeInterface|null
+     * @return NodeType|null
      */
     public function getNode($nodeId): TreenodeInterface|null;
 
     /**
      * @function getRoot
-     * @return   TreenodeInterface|null
+     * @return   NodeType|null
      */
     public function getRoot(): TreenodeInterface|null;
 
     /**
      * rootTest
      *
-     * @param  TreenodeInterface |TreenodeDtoInterface<NodeIdType, TreeIdType>  $node
+     * @param  NodeType|DtoType  $node
      *
      * @return bool
      */

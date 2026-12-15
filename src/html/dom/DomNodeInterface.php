@@ -4,15 +4,18 @@ namespace pvc\interfaces\html\dom;
 
 use pvc\interfaces\html\content_model\ContentModelInterface;
 use pvc\interfaces\html\element\ElementInterface;
+use pvc\interfaces\struct\collection\CollectionInterface;
 use pvc\interfaces\struct\collection\IndexedElementInterface;
 use pvc\interfaces\struct\tree\TreeInterface;
 use pvc\interfaces\struct\tree\TreenodeInterface;
 
 /**
- * ElementInterface refers to html elements,
- * IndexedElementInterface refers to objects that have a setIndex method
- * specifying non-negative integers as the id types in order to keep things simpler
- * @extends TreenodeInterface<non-negative-int, DomNodeInterface, non-negative-int, TreeInterface, DomNodeCollectionInterface>
+ * @template NodeIdType of array-key
+ * @template NodeType of TreenodeInterface
+ * @template TreeIdType of array-key
+ * @template TreeType of TreeInterface
+ * @template CollectionType of CollectionInterface
+ * @extends TreenodeInterface<NodeIdType, DomNodeInterface, NodeIdType, TreeInterface, CollectionType>
  */
 interface DomNodeInterface extends ContentModelInterface, ElementInterface, IndexedElementInterface, TreenodeInterface
 {
