@@ -29,6 +29,7 @@ use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
  * @template TreeIdType of array-key
  * @template TreeType of TreeInterface
  * @template CollectionType of CollectionInterface
+ * @template DtoType of TreenodeDtoInterface
  * @extends TreenodeCoreInterface<NodeIdType, TreeIdType>
  * @extends NodeVisitableInterface<NodeIdType, NodeType>
  */
@@ -41,7 +42,7 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
 
     /**
      * dehydrate
-     * @return TreenodeDtoInterface<NodeIdType, TreeIdType>
+     * @return DtoType
      */
     public function dehydrate(): TreenodeDtoInterface;
 
