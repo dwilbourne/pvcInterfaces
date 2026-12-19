@@ -26,7 +26,7 @@ use pvc\interfaces\struct\collection\CollectionInterface;
  * @template NodeType of TreenodeInterface
  * @template TreeIdType of array-key
  * @template TreeType of TreeInterface
- * @template TreenodeDtoType of TreenodeDtoInterface
+ * @template DtoType of TreenodeDtoInterface
  */
 interface TreeInterface
 {
@@ -52,7 +52,7 @@ interface TreeInterface
     /**
      * hydrate
      *
-     * @param  array<TreenodeDtoType>  $dtoArray
+     * @param  array<DtoType>  $dtoArray
      *
      * @return void
      */

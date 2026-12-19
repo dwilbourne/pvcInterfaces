@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace pvc\interfaces\struct\tree;
 
 /**
- * @template TreenodeDtoType of TreenodeDtoInterface
+ * @template DtoType of TreenodeDtoInterface
  */
 
 interface TreenodeDtoFactoryInterface
 {
     /**
-     * @return TreenodeDtoType
+     * @return DtoType
      */
     public function create();
 }
