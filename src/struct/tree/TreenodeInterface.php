@@ -84,6 +84,11 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
     public function setTree(TreeInterface $tree): void;
 
     /**
+     * @return TreeType
+     */
+    public function getTree(): TreeInterface;
+
+    /**
      * methods describing the nature of the node.
      */
 
