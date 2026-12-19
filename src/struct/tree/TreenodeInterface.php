@@ -86,7 +86,7 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
     /**
      * @return TreeType
      */
-    public function getTree(): TreeInterface;
+    public function getTree();
 
     /**
      * methods describing the nature of the node.
