@@ -78,22 +78,10 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
 
 
     /**
-     * Implementations of this interface might choose to keep a reference to
-     * the containing tree in order to perform certain operations more
-     * efficiently.  But there is nothing in the logic of these methods that
-     * forces an implementation to keep such a reference.  So while it might
-     * seem natural to provide a getTree method in an implementation, there
-     * is no such method in the interface.
-     *
-     * Also, this interface does not provide a method for moving a node from
-     * one tree to another.  So there is no separate setTree method either.
+     * nodes can move between trees
+     * @param TreeType $tree
      */
-
-    /**
-     * relationship methods: allow you to get other nodes based on their
-     * relational position in the tree
-     */
-
+    public function setTree(TreeInterface $tree): void;
 
     /**
      * methods describing the nature of the node.
