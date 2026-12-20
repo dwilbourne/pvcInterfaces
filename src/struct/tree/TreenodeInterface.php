@@ -75,6 +75,11 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
      */
     public function getChildren(): CollectionInterface;
 
+    /**
+     * @return array<NodeIdType, NodeType>
+     */
+    public function getDescendants(): array;
+
 
     /**
      * nodes can move between trees
