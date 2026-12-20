@@ -80,8 +80,9 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
     /**
      * nodes can move between trees
      * @param TreeType $tree
+     * @param NodeIdType $parentId
      */
-    public function setTree(TreeInterface $tree): void;
+    public function setTree(TreeInterface $tree, int|string $parentId): void;
 
     /**
      * @return TreeType
