@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\tree;
 
+use ArrayIterator;
+use pvc\interfaces\struct\collection\CollectionInterface;
+
 /**
  * @template NodeIdType of array-key
  * @template TreeIdType of array-key
  * @template NodeType of TreenodeInterface
  * @template DtoType of TreenodeDtoInterface
+ * @template CollectionType of CollectionInterface
  */
 interface TreenodeFactoryInterface
 {
@@ -22,4 +26,16 @@ interface TreenodeFactoryInterface
      * @return DtoType
      */
     public function createDto(): TreenodeDtoInterface;
+
+    /**
+     * @param  ArrayIterator<NodeIdType, NodeType>|null  $arrayIterator
+     * @return CollectionType
+     */
+    public function createNodeCollection(?ArrayIterator $arrayIterator = null): CollectionInterface;
+
+    /**
+     * @param  ArrayIterator<NodeIdType, DtoType>|null  $arrayIterator
+     * @return CollectionType
+     */
+    public function createDtoCollection(?ArrayIterator $arrayIterator = null): CollectionInterface;
 }
