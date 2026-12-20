@@ -8,13 +8,18 @@ namespace pvc\interfaces\struct\tree;
  * @template NodeIdType of array-key
  * @template TreeIdType of array-key
  * @template NodeType of TreenodeInterface
- * @template TreenodeDtoType of TreenodeDtoInterface
+ * @template DtoType of TreenodeDtoInterface
  */
 interface TreenodeFactoryInterface
 {
     /**
-     * @param  TreenodeDtoType $dto
+     * @param  DtoType $dto
      * @return NodeType
      */
-    public function create(TreenodeDtoInterface $dto);
+    public function createNode(TreenodeDtoInterface $dto);
+
+    /**
+     * @return DtoType
+     */
+    public function createDto(): TreenodeDtoInterface;
 }
