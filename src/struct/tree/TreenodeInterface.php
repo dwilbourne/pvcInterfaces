@@ -71,10 +71,9 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
 
     /**
      * getChildren
-     * @param bool|null $recurse
      * @return CollectionInterface<NodeIdType, NodeType>
      */
-    public function getChildren(?bool $recurse = false): CollectionInterface;
+    public function getChildren(): CollectionInterface;
 
 
     /**
