@@ -146,6 +146,6 @@ interface CollectionInterface extends Iterator
      * @param Iterator<TKey, ElementType> ...$collections
      * @return void
      */
-    public function merge(...$collections): void;
+    public function merge(...$collections): CollectionInterface;
 
 }
