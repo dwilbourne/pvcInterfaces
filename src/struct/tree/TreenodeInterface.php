@@ -9,8 +9,8 @@ declare(strict_types=1);
 namespace pvc\interfaces\struct\tree;
 
 use pvc\interfaces\struct\collection\CollectionInterface;
-use pvc\interfaces\struct\tree\core\TreenodeCoreInterface;
 use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
+use pvc\interfaces\struct\treesearch\SearchableChildrenInterface;
 
 /**
  * Interface TreenodeInterface defines the basic operations for a generic tree node.
@@ -46,29 +46,9 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
      */
 
     /**
-     * dehydrate
-     * @return TreenodeDtoType
+     * @return TreeType
      */
-    public function dehydrate(): TreenodeDtoInterface;
-
-    /**
-     * there is no hydrate method, nodes are created in a hydrated state
-     */
-
-    /**
-     * There is no setNodeId method, nodes are created such that all
-     * required properties are set simultaneously
-     * @return NodeIdType
-     */
-    public function getNodeId();
-
-    /**
-     * @param NodeIdType|null $parentId
-     * parent node must be in the same tree.
-     *
-     * @return void
-     */
-    public function setParent($parentId): void;
+    public function getTree();
 
     /**
      * @return NodeType|null
@@ -77,27 +57,19 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
 
     /**
      * getChildren
-     * @return CollectionInterface<NodeIdType, NodeType>
+     * @return SearchableChildrenInterface<NodeIdType, NodeType>
      */
-    public function getChildren(): CollectionInterface;
+    public function getChildren(): SearchableChildrenInterface;
 
     /**
      * @return array<NodeIdType, NodeType>
      */
     public function getDescendants(): array;
 
-
     /**
-     * nodes can move between trees
-     * @param TreeType $tree
-     * @param NodeIdType $parentId
+     * @return array<NodeIdType, NodeType>
      */
-    public function setTree(TreeInterface $tree, int|string $parentId): void;
-
-    /**
-     * @return TreeType
-     */
-    public function getTree();
+    public function getAncestors(): array;
 
     /**
      * methods describing the nature of the node.
@@ -105,15 +77,13 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
 
     /**
      * @param  NodeType  $node
-     *
      * @return bool
-     *
-     * In order to ensure we do not create a circular graph when setting a parent,
-     * we need this method.
-     *
-     * The obvious way to implement this is via recursion.  That implementation
-     * is going to involve a call to parent->isDescendantOf, which means it must be
-     * part of the interface, even if it seems a little out of place.
+     */
+    public function isChildOf(TreenodeInterface $node): bool;
+
+    /**
+     * @param  NodeType  $node
+     * @return bool
      */
     public function isDescendantOf($node): bool;
 
@@ -125,7 +95,6 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
     public function isAncestorOf($node): bool;
 
     public function isRoot(): bool;
-
 
     /**
      * methods related to children / siblings

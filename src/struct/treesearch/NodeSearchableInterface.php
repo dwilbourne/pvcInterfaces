@@ -8,18 +8,21 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\treesearch;
 
-use pvc\interfaces\struct\tree\core\HasNodeIdInterface;
-
 /**
- * Class NodeSearchableInterface
+ * Class NodeSearchableInterface.  The methods necessary to do a breadth-first
+ * search
+ *
  * @template NodeIdType of array-key
  * @template NodeType of NodeSearchableInterface
- * @extends HasNodeIdInterface<NodeIdType>
  *
  * methods necessary to support searches
  */
-interface NodeSearchableInterface extends HasNodeIdInterface
+interface NodeSearchableInterface
 {
+    /**
+     * @return NodeIdType
+     */
+    public function getNodeId() : int|string;
     /**
      * @return NodeType|null
      * do not use a specific return type here (e.g. NodeSearchableInterface).
@@ -29,9 +32,7 @@ interface NodeSearchableInterface extends HasNodeIdInterface
     public function getParent();
 
     /**
-     * getChildrenArray
-     * @return array<NodeIdType, NodeType>
+     * @return SearchableChildrenInterface<NodeIdType, NodeType>
      */
-    public function getChildrenArray();
-
+    public function getChildren();
 }
