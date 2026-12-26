@@ -143,7 +143,7 @@ interface CollectionInterface extends Iterator
     public function countFiltered(): int;
 
     /**
-     * @param CollectionInterface<TKey, ElementType> ...$collections
+     * @param Iterator<TKey, ElementType> ...$collections
      * @return void
      */
     public function merge(...$collections): void;
