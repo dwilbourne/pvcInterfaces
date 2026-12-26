@@ -22,7 +22,13 @@ use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
  * Since nodes will almost certainly be subclassed, treenodes themselves are generic also.
  *
  * Each node has a collection of children.  The type of collection can vary so
- * it is also generic
+ * it is also generic.
+ *
+ * Nodes implement a read only interface and the concrete nodes themselves
+ * can only be accessed by the containing tree.  In other words, trees create
+ * their own (concrete) nodes and they never return a concrete instance, they return
+ * NodeInterface which is readonly.  So nodes cannot be mutated except via
+ * methods that the tree exposes.
  *
  * @template NodeIdType of array-key
  * @template NodeType of TreenodeInterface
