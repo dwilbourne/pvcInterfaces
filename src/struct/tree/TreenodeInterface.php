@@ -10,7 +10,6 @@ namespace pvc\interfaces\struct\tree;
 
 use pvc\interfaces\struct\collection\CollectionInterface;
 use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
-use pvc\interfaces\struct\treesearch\SearchableChildrenInterface;
 
 /**
  * Interface TreenodeInterface defines the basic operations for a generic tree node.
@@ -35,10 +34,10 @@ use pvc\interfaces\struct\treesearch\SearchableChildrenInterface;
  * @template TreeIdType of array-key
  * @template TreeType of TreeInterface
  * @template TreenodeDtoType of TreenodeDtoInterface
- * @extends TreenodeCoreInterface<NodeIdType, TreeIdType>
+ * @extends TreenodeReadOnlyInterface<NodeIdType>
  * @extends NodeVisitableInterface<NodeIdType, NodeType>
  */
-interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterface
+interface TreenodeInterface extends TreenodeReadOnlyInterface, NodeVisitableInterface
 {
     /**
      * methods necessary to implement the basic rules of creating and using
@@ -49,17 +48,6 @@ interface TreenodeInterface extends TreenodeCoreInterface, NodeVisitableInterfac
      * @return TreeType
      */
     public function getTree();
-
-    /**
-     * @return NodeType|null
-     */
-    public function getParent(): ?TreenodeInterface;
-
-    /**
-     * getChildren
-     * @return SearchableChildrenInterface<NodeIdType, NodeType>
-     */
-    public function getChildren(): SearchableChildrenInterface;
 
     /**
      * @return array<NodeIdType, NodeType>

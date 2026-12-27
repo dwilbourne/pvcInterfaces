@@ -8,6 +8,9 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\treesearch;
 
+use pvc\interfaces\struct\tree\TreenodeCoreInterface;
+use pvc\interfaces\struct\tree\TreenodeReadOnlyInterface;
+
 /**
  * Class NodeVisitableInterface
  *
@@ -17,7 +20,7 @@ namespace pvc\interfaces\struct\treesearch;
  * been fully visited.  See the VisitStatus enum.
  *
  * @template NodeIdType of array-key
- * @template NodeType of NodeVisitableInterface
+ * @template-covariant NodeType of TreenodeReadOnlyInterface
  * @extends NodeSearchableInterface<NodeIdType, NodeType>
  */
 interface NodeVisitableInterface extends NodeSearchableInterface
