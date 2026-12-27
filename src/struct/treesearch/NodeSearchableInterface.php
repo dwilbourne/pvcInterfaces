@@ -20,7 +20,7 @@ interface NodeSearchableInterface
     /**
      * @return NodeIdType
      */
-    public function getNodeId() : int|string;
+    public function getNodeId();
     /**
      * @return NodeType|null
      * do not use a specific return type here (e.g. NodeSearchableInterface).
