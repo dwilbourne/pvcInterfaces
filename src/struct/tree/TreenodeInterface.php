@@ -30,7 +30,7 @@ use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
  * methods that the tree exposes.
  *
  * @template NodeIdType of array-key
- * @template NodeType of TreenodeInterface
+ * @template NodeType of TreenodeReadOnlyInterface
  * @template TreeType of TreeInterface
  * @template TreenodeDtoType of TreenodeDtoInterface
  * @extends TreenodeReadOnlyInterface<NodeIdType>
@@ -66,20 +66,20 @@ interface TreenodeInterface extends TreenodeReadOnlyInterface, NodeVisitableInte
      * @param  NodeType  $node
      * @return bool
      */
-    public function isChildOf(TreenodeInterface $node): bool;
+    public function isChildOf(TreenodeReadOnlyInterface $node): bool;
 
     /**
      * @param  NodeType  $node
      * @return bool
      */
-    public function isDescendantOf($node): bool;
+    public function isDescendantOf(TreenodeReadOnlyInterface $node): bool;
 
     /**
      * @param  NodeType  $node
      *
      * @return bool
      */
-    public function isAncestorOf($node): bool;
+    public function isAncestorOf(TreenodeReadOnlyInterface $node): bool;
 
     public function isRoot(): bool;
 
