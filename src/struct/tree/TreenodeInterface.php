@@ -31,7 +31,6 @@ use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
  *
  * @template NodeIdType of array-key
  * @template NodeType of TreenodeInterface
- * @template TreeIdType of array-key
  * @template TreeType of TreeInterface
  * @template TreenodeDtoType of TreenodeDtoInterface
  * @extends TreenodeReadOnlyInterface<NodeIdType>
