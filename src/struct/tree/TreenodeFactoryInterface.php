@@ -9,18 +9,19 @@ use pvc\interfaces\struct\collection\CollectionInterface;
 
 /**
  * @template NodeIdType of array-key
- * @template TreeIdType of array-key
  * @template NodeType of TreenodeInterface
+ * @template TreeType of TreeInterface
  * @template DtoType of TreenodeDtoInterface
  * @template CollectionType of CollectionInterface
  */
 interface TreenodeFactoryInterface
 {
     /**
+     * @param TreeType $tree
      * @param  DtoType $dto
      * @return NodeType
      */
-    public function createNode(TreenodeDtoInterface $dto);
+    public function createNode(TreeInterface $tree, TreenodeDtoInterface $dto);
 
     /**
      * @return DtoType
