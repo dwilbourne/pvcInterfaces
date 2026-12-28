@@ -12,7 +12,7 @@ use pvc\interfaces\validator\ValTesterInterface;
  *
  * @template TKey of array-key
  * @template ElementType
- * @extends Iterator<ElementType>
+ * @extends Iterator<TKey, ElementType>
  *
  * also "kind of implements Countable".  There are two methods: countFiltered
  * and countUnfiltered.
@@ -81,13 +81,6 @@ interface CollectionInterface extends Iterator
     public function findElementKeys(ValTesterInterface $valTester): array;
 
     /**
-     * getIndex gets the ordinal position of the element in the list corresponding to $key
-     * @param TKey $key
-     * @return int
-     */
-    public function getIndex($key): int;
-
-    /**
      * crud operations
      */
 
@@ -113,27 +106,6 @@ interface CollectionInterface extends Iterator
     public function delete($key): void;
 
     /**
-     * the following relate to the ordinal position of the
-     * element in the list
-     */
-
-    /**
-     * @param non-negative-int $index
-     * @return ElementType|null
-     */
-    public function getNth(int $index): mixed;
-
-    /**
-     * @return ElementType|null
-     */
-    public function getFirst(): mixed;
-
-    /**
-     * @return ElementType|null
-     */
-    public function getLast(): mixed;
-
-    /**
      * @param callable $callback
      * @return void
      */
@@ -147,5 +119,11 @@ interface CollectionInterface extends Iterator
      * @return CollectionInterface<TKey, ElementType>
      */
     public function merge(...$collections): CollectionInterface;
+
+    /**
+     * @return void
+     * releases all resources used by the collection
+     */
+    public function destroy(): void;
 
 }

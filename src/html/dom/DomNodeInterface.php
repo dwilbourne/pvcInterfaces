@@ -5,7 +5,7 @@ namespace pvc\interfaces\html\dom;
 use pvc\interfaces\html\content_model\ContentModelInterface;
 use pvc\interfaces\html\element\ElementInterface;
 use pvc\interfaces\struct\collection\CollectionInterface;
-use pvc\interfaces\struct\collection\IndexedElementInterface;
+use pvc\interfaces\struct\collection\OrderedElementInterface;
 use pvc\interfaces\struct\tree\TreeInterface;
 use pvc\interfaces\struct\tree\TreenodeInterface;
 
@@ -17,7 +17,7 @@ use pvc\interfaces\struct\tree\TreenodeInterface;
  * @template CollectionType of CollectionInterface
  * @extends TreenodeInterface<NodeIdType, DomNodeInterface, NodeIdType, TreeInterface, CollectionType>
  */
-interface DomNodeInterface extends ContentModelInterface, ElementInterface, IndexedElementInterface, TreenodeInterface
+interface DomNodeInterface extends ContentModelInterface, ElementInterface, OrderedElementInterface, TreenodeInterface
 {
     /**
      * hasAncestorNamed

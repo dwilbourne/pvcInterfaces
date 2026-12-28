@@ -4,33 +4,27 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\treesearch;
 
-use pvc\interfaces\struct\tree\TreenodeReadOnlyInterface;
+use pvc\interfaces\struct\tree\collection\SearchableChildrenInterface;
 
 /**
- * Class NodeSearchableInterface.  The methods necessary to do a breadth-first
- * search
+ * Narrow interface for graph/tree search and traversal utilities.
  *
  * @template NodeIdType of array-key
- * @template-covariant NodeType of TreenodeReadOnlyInterface
- *
- * methods necessary to support searches
  */
 interface NodeSearchableInterface
 {
     /**
      * @return NodeIdType
      */
-    public function getNodeId();
-    /**
-     * @return NodeType|null
-     * do not use a specific return type here (e.g. NodeSearchableInterface).
-     * Different implementations of getParent will return a "wider" object,
-     * and you will get a liskov substitution problem.
-     */
-    public function getParent();
+    public function getNodeId(): int|string;
 
     /**
-     * @return SearchableChildrenInterface<NodeIdType, NodeType>
+     * @return NodeSearchableInterface<NodeIdType>|null
      */
-    public function getChildren();
+    public function getParent(): ?NodeSearchableInterface;
+
+    /**
+     * @return SearchableChildrenInterface<NodeIdType, NodeSearchableInterface<NodeIdType>>
+     */
+    public function getChildren(): SearchableChildrenInterface;
 }

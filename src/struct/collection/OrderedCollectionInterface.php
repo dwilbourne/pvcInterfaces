@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+namespace pvc\interfaces\struct\collection;
+
+/**
+ * @template TKey of array-key
+ * @template ElementType of OrderedElementInterface
+ * @extends CollectionInterface<TKey, ElementType>
+ */
+interface OrderedCollectionInterface extends CollectionInterface
+{
+    /**
+     * setIndex
+     *
+     * @param  TKey  $key
+     * @param  non-negative-int  $index
+     *
+     * @return void
+     */
+    public function setIndex(int|string $key, int $index): void;
+
+    /**
+     * getIndex gets the ordinal position of the element in the list corresponding to $key
+     *
+     * @param  TKey  $key
+     *
+     * @return int
+     */
+    public function getIndex(int|string $key): int;
+
+    /**
+     * @param non-negative-int $index
+     * @return ElementType|null
+     */
+    public function getNth(int $index): mixed;
+
+    /**
+     * @return ElementType|null
+     */
+    public function getFirst(): mixed;
+
+    /**
+     * @return ElementType|null
+     */
+    public function getLast(): mixed;
+
+    /**
+     * @param  ElementType  $element
+     * @param  TKey  $key
+     *
+     * @return void
+     */
+    public function insertBefore(int|string $key, mixed $element): void;
+
+    /**
+     * @param  ElementType  $element
+     * @param  TKey  $key
+     *
+     * @return void
+     */
+    public function insertAfter(int|string $key, mixed $element): void;
+
+}

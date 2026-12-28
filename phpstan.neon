@@ -3,3 +3,6 @@ parameters:
 	phpVersion: 80400
 	paths:
 		- src
+	excludePaths:
+		- src/html
+		- src/frmtr/html

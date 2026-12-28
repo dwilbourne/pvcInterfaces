@@ -1,107 +1,83 @@
 <?php
 
-/**
- * @author: Doug Wilbourne (dougwilbourne@gmail.com)
- */
-
 declare(strict_types=1);
 
 namespace pvc\interfaces\struct\tree;
 
 use pvc\interfaces\struct\collection\CollectionInterface;
-use pvc\interfaces\struct\treesearch\NodeVisitableInterface;
+use pvc\interfaces\struct\collection\OrderedElementInterface;
+use pvc\interfaces\struct\tree\collection\SearchableChildrenInterface;
+use pvc\interfaces\struct\treesearch\NodeSearchableInterface;
 
 /**
- * Interface TreenodeInterface defines the basic operations for a generic tree node.
- *
- * each node has an id which is unique within the tree.  That id will be used as
- * a key in collections and arrays so it is typed as a generic array-key,
- * leaving the implementor to choose between integers and strings.
- *
- * Since nodes will almost certainly be subclassed, treenodes themselves are generic also.
- *
- * Each node has a collection of children.  The type of collection can vary so
- * it is also generic.
- *
- * Nodes implement a read only interface and the concrete nodes themselves
- * can only be accessed by the containing tree.  In other words, trees create
- * their own (concrete) nodes and they never return a concrete instance, they return
- * NodeInterface which is readonly.  So nodes cannot be mutated except via
- * methods that the tree exposes.
+ * Public read-only contract for a node within a Tree.
  *
  * @template NodeIdType of array-key
- * @template NodeType of TreenodeReadOnlyInterface
- * @template TreeType of TreeInterface
- * @template TreenodeDtoType of TreenodeDtoInterface
- * @extends TreenodeReadOnlyInterface<NodeIdType>
- * @extends NodeVisitableInterface<NodeIdType, NodeType>
+ * @extends NodeSearchableInterface<NodeIdType>
  */
-interface TreenodeInterface extends TreenodeReadOnlyInterface, NodeVisitableInterface
+interface TreenodeInterface extends NodeSearchableInterface, OrderedElementInterface
 {
     /**
-     * methods necessary to implement the basic rules of creating and using
-     * treenodes
+     * @return TreeInterface<NodeIdType, array-key>
      */
+    public function getTree(): TreeInterface;
 
     /**
-     * @return TreeType
+     * @return TreenodeInterface<NodeIdType>|null
      */
-    public function getTree();
+    public function getParent(): ?TreenodeInterface;
 
     /**
-     * @return array<NodeIdType, NodeType>
+     * @return SearchableChildrenInterface<NodeIdType, TreenodeInterface<NodeIdType>>
      */
-    public function getDescendants(): array;
+    public function getChildren(): SearchableChildrenInterface;
 
     /**
-     * @return array<NodeIdType, NodeType>
+     * @param NodeIdType $nodeId
+     * @return TreenodeInterface<NodeIdType>|null
      */
-    public function getAncestors(): array;
+    public function getChild(int|string $nodeId): ?TreenodeInterface;
 
     /**
-     * methods describing the nature of the node.
-     */
-
-    /**
-     * @param  NodeType  $node
-     * @return bool
-     */
-    public function isChildOf(TreenodeReadOnlyInterface $node): bool;
-
-    /**
-     * @param  NodeType  $node
-     * @return bool
-     */
-    public function isDescendantOf(TreenodeReadOnlyInterface $node): bool;
-
-    /**
-     * @param  NodeType  $node
+     * Always returns a CollectionInterface (empty if root or only child).
      *
-     * @return bool
+     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
      */
-    public function isAncestorOf(TreenodeReadOnlyInterface $node): bool;
+    public function getSiblings(): CollectionInterface;
+
+    /**
+     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
+     */
+    public function getAncestors(): CollectionInterface;
+
+    /**
+     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
+     */
+    public function getDescendants(): CollectionInterface;
+
+    /**
+     * @param TreenodeInterface<NodeIdType> $node
+     */
+    public function isChildOf(TreenodeInterface $node): bool;
+
+    /**
+     * @param TreenodeInterface<NodeIdType> $node
+     */
+    public function isDescendantOf(TreenodeInterface $node): bool;
+
+    /**
+     * @param TreenodeInterface<NodeIdType> $node
+     */
+    public function isAncestorOf(TreenodeInterface $node): bool;
 
     public function isRoot(): bool;
 
-    /**
-     * methods related to children / siblings
-     */
+    public function isLeaf(): bool;
 
-    /**
-     * @return bool
-     */
     public function hasChildren(): bool;
 
     /**
-     * @function getChild
-     * @param NodeIdType $nodeId
-     * @return NodeType|null
+     * @return non-negative-int
      */
-    public function getChild($nodeId);
-
-    /**
-     * @return CollectionInterface<NodeIdType, NodeType>|NodeType
-     */
-    public function getSiblings();
-
+    public function getDepth(): int;
 }

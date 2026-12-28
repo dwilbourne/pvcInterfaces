@@ -1,97 +1,151 @@
 <?php
 
-/**
- * @author: Doug Wilbourne (dougwilbourne@gmail.com)
- * @noinspection PhpCSValidationInspection
- */
-
 declare(strict_types=1);
 
 namespace pvc\interfaces\struct\tree;
 
 use pvc\interfaces\struct\collection\CollectionInterface;
+use pvc\interfaces\struct\tree\dto\TreeDtoInterface;
+use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
 
 /**
- * Interface TreeInterface defines the operations common to trees
- *
- * Trees have an id, allowing you to work with multiple trees at once. It is
- * typed as a generic array-key so it can be used in an array or collection.
- *
- * Each tree consist of "nodes".
- * If it does have nodes, then there must be a single root node.  All
- * nodes, including the root node, can have zero or more child nodes.  All nodes except the root
- * must have a single parent.
+ * Aggregate Root governing single-root tree topology, mutations, transfers, and hydration.
  *
  * @template NodeIdType of array-key
- * @template NodeType of TreenodeInterface
  * @template TreeIdType of array-key
- * @template TreeType of TreeInterface
- * @template DtoType of TreenodeDtoInterface
  */
 interface TreeInterface
 {
     /**
-     * getTreeId
      * @return TreeIdType|null
      */
-    public function getTreeId();
+    public function getTreeId(): int|string|null;
 
-    /**
-     * @return bool
-     */
     public function isEmpty(): bool;
 
+    public function isOrdered(): bool;
+
     /**
-     * @function deleteNode
+     * @internal
+     * @return TreeFactoryInterface<NodeIdType, TreeIdType>
+     */
+    public function getNodeCollectionFactory(): TreeFactoryInterface;
+
+    /**
+     * @return TreenodeInterface<NodeIdType>|null
+     */
+    public function getRoot(): ?TreenodeInterface;
+
+    /**
      * @param NodeIdType $nodeId
-     * @param bool $deleteBranchOK
      */
-    public function deleteNode($nodeId, bool $deleteBranchOK = false): void;
-
+    public function hasNode(int|string $nodeId): bool;
 
     /**
-     * hydrate
-     *
-     * @param  array<DtoType>  $dtoArray
-     *
-     * @return void
+     * @param NodeIdType $nodeId
+     * @return TreenodeInterface<NodeIdType>|null
      */
-    public function hydrate(array $dtoArray): void;
+    public function getNode(int|string $nodeId): ?TreenodeInterface;
 
     /**
-     * dehydrate
-     *
-     * @return array<NodeIdType, TreenodeDtoInterface<NodeIdType, TreeIdType>>
-     */
-    public function dehydrate(): array;
-
-    /**
-     * @function getNodes
-     * @return CollectionInterface<NodeIdType, NodeType>
+     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
      */
     public function getNodeCollection(): CollectionInterface;
 
     /**
-     * @function getNode returns the node in the tree whose id is $nodeid or null if there is no such node.
+     * @param TreenodeInterface<NodeIdType> $node
+     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
+     */
+    public function getChildrenOf(TreenodeInterface $node): CollectionInterface;
+
+    /**
+     * Adds the root node (when $parent is null and tree is empty) or appends a child under $parent.
      *
      * @param NodeIdType $nodeId
-     *
-     * @return NodeType|null
+     * @param TreenodeInterface<NodeIdType>|null $parent
+     * @return TreenodeInterface<NodeIdType>
      */
-    public function getNode($nodeId): TreenodeInterface|null;
+    public function addNode(int|string $nodeId, ?TreenodeInterface $parent = null): TreenodeInterface;
 
     /**
-     * @function getRoot
-     * @return   NodeType|null
+     * @param TreenodeInterface<NodeIdType> $node
+     * @param TreenodeInterface<NodeIdType> $newParent
      */
-    public function getRoot(): TreenodeInterface|null;
+    public function moveNode(TreenodeInterface $node, TreenodeInterface $newParent): void;
 
     /**
-     * rootTest
+     * @param TreenodeInterface<NodeIdType> $node
+     * @param TreenodeInterface<NodeIdType> $referenceSibling
+     */
+    public function insertNodeBefore(TreenodeInterface $node, TreenodeInterface $referenceSibling): void;
+
+    /**
+     * @param TreenodeInterface<NodeIdType> $node
+     * @param TreenodeInterface<NodeIdType> $referenceSibling
+     */
+    public function insertNodeAfter(TreenodeInterface $node, TreenodeInterface $referenceSibling): void;
+
+    /**
+     * @param TreenodeInterface<NodeIdType> $node
+     * @param non-negative-int $index
+     */
+    public function moveNodeToIndex(TreenodeInterface $node, int $index): void;
+
+    /**
+     * Permanently deletes $node from the tree and frees its resources.
      *
-     * @param  NodeType|DtoType  $node
+     * @param NodeIdType $nodeId
+     */
+    public function deleteNode(int|string $nodeId, bool $deleteBranchOK = false): void;
+
+    /**
+     * Atomically transfers $node (and its descendants) from this tree into $targetTree.
      *
-     * @return bool
+     * @param TreenodeInterface<NodeIdType> $node
+     * @param TreeInterface<NodeIdType, TreeIdType> $targetTree
+     * @param TreenodeInterface<NodeIdType>|null $targetParent
+     */
+    public function transferTo(
+        TreenodeInterface $node,
+        TreeInterface $targetTree,
+        ?TreenodeInterface $targetParent = null
+    ): void;
+
+    /**
+     * @internal
+     * @param MutableTreenodeInterface<NodeIdType> $branchRoot
+     * @param TreenodeInterface<NodeIdType>|null $targetParent
+     */
+    public function validateBranchAdoption(
+        MutableTreenodeInterface $branchRoot,
+        ?TreenodeInterface $targetParent = null
+    ): void;
+
+    /**
+     * @internal
+     * @param MutableTreenodeInterface<NodeIdType> $branchRoot
+     * @param TreenodeInterface<NodeIdType>|null $targetParent
+     */
+    public function adoptBranch(MutableTreenodeInterface $branchRoot, ?TreenodeInterface $targetParent = null): void;
+
+    /**
+     * @param TreenodeInterface<NodeIdType> $node
+     * @return TreenodeDtoInterface<NodeIdType, TreeIdType>
+     */
+    public function dehydrateNode(TreenodeInterface $node): TreenodeDtoInterface;
+
+    /**
+     * @return TreeDtoInterface<NodeIdType, TreeIdType>
+     */
+    public function dehydrate(): TreeDtoInterface;
+
+    /**
+     * @param TreeDtoInterface<NodeIdType, TreeIdType> $dto
+     */
+    public function hydrate(TreeDtoInterface $dto): void;
+
+    /**
+     * @param TreenodeInterface<NodeIdType>|TreenodeDtoInterface<NodeIdType, TreeIdType> $node
      */
     public static function rootTest(TreenodeInterface|TreenodeDtoInterface $node): bool;
 }
