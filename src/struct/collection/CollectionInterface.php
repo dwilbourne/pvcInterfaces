@@ -113,11 +113,4 @@ interface CollectionInterface extends Countable
      * @return CollectionInterface<TKey, ElementType>
      */
     public function filter(callable $callback): static;
-
-    /**
-     * @return void
-     * releases all resources used by the collection
-     */
-    public function destroy(): void;
-
 }
