@@ -47,19 +47,19 @@ interface OrderedCollectionInterface extends CollectionInterface
     public function getLast(): mixed;
 
     /**
+     * @param  TKey  $referenceKey
+     * @param  TKey  $newKey
      * @param  ElementType  $element
-     * @param  TKey  $key
-     *
      * @return void
      */
-    public function insertBefore(int|string $key, mixed $element): void;
+    public function insertBefore(int|string $referenceKey, int|string $newKey, mixed $element): void;
 
     /**
+     * @param  TKey  $referenceKey
+     * @param  TKey  $newKey
      * @param  ElementType  $element
-     * @param  TKey  $key
-     *
      * @return void
      */
-    public function insertAfter(int|string $key, mixed $element): void;
+    public function insertAfter(int|string $referenceKey, int|string $newKey, mixed $element): void;
 
 }
