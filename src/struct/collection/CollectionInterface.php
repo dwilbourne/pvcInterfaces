@@ -106,13 +106,13 @@ interface CollectionInterface extends Countable
      * @param Iterator<TKey, ElementType> ...$collections
      * @return CollectionInterface<TKey, ElementType>
      */
-    public function merge(...$collections): CollectionInterface;
+    public function merge(...$collections): static;
 
     /**
      * @param  callable  $callback
      * @return CollectionInterface<TKey, ElementType>
      */
-    public function filter(callable $callback): CollectionInterface;
+    public function filter(callable $callback): static;
 
     /**
      * @return void
