@@ -36,18 +36,6 @@ interface CollectionInterface extends Countable, IteratorAggregate
     public function getElements(): array;
 
     /**
-     * Replaces the collection's contents with the given elements.
-     *
-     * @param array<TKey, ElementType> $elements
-     */
-    public function hydrate(array $elements): void;
-
-    /**
-     * @return array<TKey, ElementType>
-     */
-    public function dehydrate(): array;
-
-    /**
      * Returns the key of the first element where $valTester returns true,
      * or null if no matching element is found.
      *

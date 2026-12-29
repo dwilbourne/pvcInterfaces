@@ -22,6 +22,7 @@
 		}
 	},
 	"require": {
+		"php": "^8.4",
 		"psr/container": "*",
 		"psr/simple-cache": "*",
 		"psr/http-client": "^1"
