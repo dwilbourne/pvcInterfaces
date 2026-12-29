@@ -5,43 +5,40 @@ declare(strict_types=1);
 namespace pvc\interfaces\struct\collection;
 
 use Countable;
-use Iterator;
+use IteratorAggregate;
 use pvc\interfaces\validator\ValTesterInterface;
 
 /**
- * Class CollectionInterface.
+ * Interface CollectionInterface.
  *
  * @template TKey of array-key
  * @template ElementType
+ * @extends IteratorAggregate<TKey, ElementType>
  */
-interface CollectionInterface extends Countable
+interface CollectionInterface extends Countable, IteratorAggregate
 {
-    /**
-     * @function isEmpty
-     * @return bool
-     */
     public function isEmpty(): bool;
 
     /**
-     * @function getElement gets an element via its key.  Because null and false and any other value you can think
-     * of are legitimate types of elements, the implementing code will throw an exception if the key does not
-     * exist.  There is no sensible return value that indicates the operation failed.
+     * Gets an element via its key. Because null, false, and any other value
+     * are legitimate element types, throws an exception if the key does not exist.
      *
      * @param TKey $key
-     * @return ?ElementType
+     * @return ElementType
      */
-    public function getElement($key);
+    public function getElement(int|string $key): mixed;
 
     /**
-     * @function getElements returns an array of all the elements in the list, keys are preserved.
-     * If this is an indexed collection, the elements in the array are in order
+     * Returns an array of all elements in the collection with keys preserved.
+     *
      * @return array<TKey, ElementType>
      */
     public function getElements(): array;
 
     /**
-     * @param  array<TKey, ElementType>  $elements
-     * @return void
+     * Replaces the collection's contents with the given elements.
+     *
+     * @param array<TKey, ElementType> $elements
      */
     public function hydrate(array $elements): void;
 
@@ -51,66 +48,57 @@ interface CollectionInterface extends Countable
     public function dehydrate(): array;
 
     /**
-     * @function findElementKey returns the key of the first element in the collection where the ValTester
-     * argument returns true when applied to the element.  Returns null if the element is not found in the collection.
+     * Returns the key of the first element where $valTester returns true,
+     * or null if no matching element is found.
      *
-     * @param ValTesterInterface<TKey> $valTester
+     * @param ValTesterInterface<ElementType> $valTester
      * @return TKey|null
      */
-    public function findElementKey(ValTesterInterface $valTester);
+    public function findElementKey(ValTesterInterface $valTester): int|string|null;
 
     /**
-     * hasKey
      * @param TKey $key
-     *
-     * @return bool
      */
-    public function hasKey($key): bool;
+    public function hasKey(int|string $key): bool;
 
     /**
-     * @function findElementKeys returns all the keys for elements in the collection where the ValTester
-     * argument returns true when applied to the element. Returns an empty array when no element in the
-     * collection passes the test.
+     * Returns all keys for elements where $valTester returns true.
      *
-     * @param ValTesterInterface<TKey> $valTester
-     * @return array<TKey>
+     * @param ValTesterInterface<ElementType> $valTester
+     * @return array<int, TKey>
      */
     public function findElementKeys(ValTesterInterface $valTester): array;
 
     /**
-     * crud operations
-     */
-
-    /**
-     * @function add puts an element into the collection.
-     * @param TKey $key
-     * @param ElementType $element
-     */
-    public function add($key, $element): void;
-
-    /**
-     * @function update allows you to change the payload of an element in the collection.
+     * Adds a new element. Throws an exception if the key already exists.
      *
+     * @param TKey $key
      * @param ElementType $element
+     */
+    public function add(int|string $key, mixed $element): void;
+
+    /**
+     * Updates the payload of an existing element. Throws if the key does not exist.
+     *
+     * @param TKey $key
+     * @param ElementType $element
+     */
+    public function update(int|string $key, mixed $element): void;
+
+    /**
+     * Deletes an element. Throws an exception if the key does not exist.
+     *
      * @param TKey $key
      */
-    public function update($key, $element): void;
+    public function delete(int|string $key): void;
 
     /**
-     * @function delete deletes an element from the collection.
-     * @param TKey $key
+     * @param iterable<TKey, ElementType> ...$collections
      */
-    public function delete($key): void;
+    public function merge(iterable ...$collections): static;
 
     /**
-     * @param Iterator<TKey, ElementType> ...$collections
-     * @return CollectionInterface<TKey, ElementType>
-     */
-    public function merge(...$collections): static;
-
-    /**
-     * @param  callable  $callback
-     * @return CollectionInterface<TKey, ElementType>
+     * @param callable(ElementType, TKey): bool $callback
      */
     public function filter(callable $callback): static;
 }
