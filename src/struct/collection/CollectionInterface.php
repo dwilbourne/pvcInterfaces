@@ -103,16 +103,16 @@ interface CollectionInterface extends Countable
     public function delete($key): void;
 
     /**
-     * @param callable $callback
-     * @return void
-     */
-    public function setAcceptCallback($callback): void;
-
-    /**
      * @param Iterator<TKey, ElementType> ...$collections
      * @return CollectionInterface<TKey, ElementType>
      */
     public function merge(...$collections): CollectionInterface;
+
+    /**
+     * @param  callable  $callback
+     * @return CollectionInterface<TKey, ElementType>
+     */
+    public function filter(callable $callback): CollectionInterface;
 
     /**
      * @return void
