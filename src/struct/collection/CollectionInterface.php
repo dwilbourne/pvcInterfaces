@@ -12,12 +12,8 @@ use pvc\interfaces\validator\ValTesterInterface;
  *
  * @template TKey of array-key
  * @template ElementType
- * @extends Iterator<TKey, ElementType>
- *
- * also "kind of implements Countable".  There are two methods: countFiltered
- * and countUnfiltered.
  */
-interface CollectionInterface extends Iterator
+interface CollectionInterface
 {
     /**
      * @function isEmpty
