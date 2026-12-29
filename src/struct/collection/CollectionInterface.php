@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\collection;
 
+use Countable;
 use Iterator;
 use pvc\interfaces\validator\ValTesterInterface;
 
@@ -13,7 +14,7 @@ use pvc\interfaces\validator\ValTesterInterface;
  * @template TKey of array-key
  * @template ElementType
  */
-interface CollectionInterface
+interface CollectionInterface extends Countable
 {
     /**
      * @function isEmpty
@@ -106,9 +107,6 @@ interface CollectionInterface
      * @return void
      */
     public function setAcceptCallback($callback): void;
-
-    public function countUnfiltered(): int;
-    public function countFiltered(): int;
 
     /**
      * @param Iterator<TKey, ElementType> ...$collections
