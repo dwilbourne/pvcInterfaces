@@ -81,9 +81,9 @@ interface CollectionInterface extends Countable, IteratorAggregate
     public function delete(int|string $key): void;
 
     /**
-     * @param iterable<TKey, ElementType> ...$collections
+     * @param CollectionInterface<TKey, ElementType> ...$collections
      */
-    public function merge(iterable ...$collections): static;
+    public function merge(CollectionInterface ...$collections): static;
 
     /**
      * @param callable(ElementType, TKey): bool $callback
