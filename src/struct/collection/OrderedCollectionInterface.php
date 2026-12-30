@@ -12,14 +12,14 @@ namespace pvc\interfaces\struct\collection;
 interface OrderedCollectionInterface extends CollectionInterface
 {
     /**
-     * setIndex
+     * setIndex moves an existing element from one ordinal position in the collection to another.
      *
      * @param  TKey  $key
-     * @param  non-negative-int  $index
+     * @param  non-negative-int  $newIndex
      *
      * @return void
      */
-    public function setIndex(int|string $key, int $index): void;
+    public function setIndex(int|string $key, int $newIndex): void;
 
     /**
      * getIndex gets the ordinal position of the element in the list corresponding to $key
