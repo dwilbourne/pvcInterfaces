@@ -4,15 +4,13 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\tree\dto;
 
-use pvc\interfaces\struct\collection\OrderedElementInterface;
-
 /**
  * Immutable Value Object representing a dehydrated node for persistence/serialization.
  *
  * @template NodeIdType of array-key
  * @template TreeIdType of array-key
  */
-interface TreenodeDtoInterface extends OrderedElementInterface
+interface TreenodeDtoInterface
 {
     /**
      * @return NodeIdType

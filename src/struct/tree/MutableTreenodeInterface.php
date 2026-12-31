@@ -4,23 +4,19 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\tree;
 
-use pvc\interfaces\struct\tree\collection\ChildCollectionInterface;
+use pvc\interfaces\struct\collection\BaseCollectionInterface;
 
 /**
  * @internal Only meant to be used by TreeInterface and TreeFactoryInterface
  *
  * @template NodeIdType of array-key
+ * @template CollectionType of BaseCollectionInterface
  * @extends TreenodeInterface<NodeIdType>
  */
 interface MutableTreenodeInterface extends TreenodeInterface
 {
     /**
-     * @return ChildCollectionInterface<NodeIdType, MutableTreenodeInterface<NodeIdType>>
-     */
-    public function getChildren(): ChildCollectionInterface;
-
-    /**
-     * @param MutableTreenodeInterface<NodeIdType>|null $parent
+     * @param MutableTreenodeInterface<NodeIdType, CollectionType>|null $parent
      */
     public function setParent(?MutableTreenodeInterface $parent): void;
 
@@ -32,17 +28,12 @@ interface MutableTreenodeInterface extends TreenodeInterface
     public function setTree(TreeInterface $tree): void;
 
     /**
-     * @param MutableTreenodeInterface<NodeIdType> $child
+     * @param MutableTreenodeInterface<NodeIdType, CollectionType> $child
      */
-    public function attachChild(MutableTreenodeInterface $child): void;
+    public function addChild(MutableTreenodeInterface $child): void;
 
     /**
      * @param NodeIdType $childId
      */
-    public function detachChild(int|string $childId): void;
-
-    /**
-     * Releases all internal references for garbage collection.
-     */
-    public function destroy(): void;
+    public function deleteChild(int|string $childId): void;
 }

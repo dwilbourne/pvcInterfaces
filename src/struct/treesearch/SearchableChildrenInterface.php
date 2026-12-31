@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace pvc\interfaces\struct\tree\collection;
+namespace pvc\interfaces\struct\treesearch;
 
 use Iterator;
-use pvc\interfaces\struct\treesearch\NodeSearchableInterface;
 
 /**
  * Narrow, read-only collection contract for traversal and search algorithms.

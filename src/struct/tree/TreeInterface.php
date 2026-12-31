@@ -29,7 +29,7 @@ interface TreeInterface
      * @internal
      * @return TreeFactoryInterface<NodeIdType, TreeIdType>
      */
-    public function getNodeCollectionFactory(): TreeFactoryInterface;
+    public function getTreeFactory(): TreeFactoryInterface;
 
     /**
      * @return TreenodeInterface<NodeIdType>|null
@@ -54,9 +54,11 @@ interface TreeInterface
 
     /**
      * @param TreenodeInterface<NodeIdType> $node
+     *
      * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
      */
-    public function getChildrenOf(TreenodeInterface $node): CollectionInterface;
+    public function getChildrenOf(TreenodeInterface $node
+    ): CollectionInterface;
 
     /**
      * Adds the root node (when $parent is null and tree is empty) or appends a child under $parent.

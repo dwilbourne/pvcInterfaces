@@ -2,18 +2,16 @@
 
 namespace pvc\interfaces\struct\collection;
 
-use ArrayIterator;
-
 /**
  * @template TKey of array-key
  * @template TValue of mixed
- * @template CollectionType of CollectionInterface
+ * @template CollectionType of BaseCollectionInterface
  */
 interface CollectionFactoryInterface
 {
     /**
-     * @param  ArrayIterator<TKey, TValue>|null  $iterator
+     * @param  array<TKey, TValue>  $array
      * @return CollectionType
      */
-    public function create(?ArrayIterator $iterator = null);
+    public function create(array $array = []);
 }

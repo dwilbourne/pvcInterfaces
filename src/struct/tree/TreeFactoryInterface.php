@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\tree;
 
-use pvc\interfaces\struct\collection\CollectionInterface;
-use pvc\interfaces\struct\collection\OrderedCollectionInterface;
-use pvc\interfaces\struct\tree\collection\ChildCollectionInterface;
+use pvc\interfaces\struct\collection\BaseCollectionInterface;
+use pvc\interfaces\struct\tree\collection\ChildBaseCollectionInterface;
 use pvc\interfaces\struct\tree\dto\TreeDtoInterface;
 use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
 
@@ -15,6 +14,7 @@ use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
  *
  * @template NodeIdType of array-key
  * @template TreeIdType of array-key
+ * @template CollectionType of BaseCollectionInterface
  */
 interface TreeFactoryInterface
 {
@@ -28,19 +28,14 @@ interface TreeFactoryInterface
     public function createNode(TreeInterface $tree, int|string $nodeId, bool $ordered): MutableTreenodeInterface;
 
     /**
-     * @return ChildCollectionInterface<NodeIdType, MutableTreenodeInterface<NodeIdType>>
+     * @return CollectionType
      */
-    public function createChildCollection(bool $ordered): ChildCollectionInterface;
+    public function createChildCollection(bool $ordered): BaseCollectionInterface;
 
     /**
-     * @return CollectionInterface<NodeIdType, mixed>
+     * @return CollectionType
      */
-    public function createCollection(): CollectionInterface;
-
-    /**
-     * @return OrderedCollectionInterface<NodeIdType, TreenodeDtoInterface<NodeIdType, TreeIdType>>
-     */
-    public function createOrderedDtoCollection(): OrderedCollectionInterface;
+    public function createDtoCollection(): BaseCollectionInterface;
 
     /**
      * @param TreenodeInterface<NodeIdType> $node

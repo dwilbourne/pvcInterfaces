@@ -4,18 +4,15 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\tree;
 
-use pvc\interfaces\struct\collection\CollectionInterface;
-use pvc\interfaces\struct\collection\OrderedElementInterface;
-use pvc\interfaces\struct\tree\collection\SearchableChildrenInterface;
-use pvc\interfaces\struct\treesearch\NodeSearchableInterface;
+use pvc\interfaces\struct\collection\BaseCollectionInterface;
 
 /**
  * Public read-only contract for a node within a Tree.
  *
  * @template NodeIdType of array-key
- * @extends NodeSearchableInterface<NodeIdType>
+ * @template CollectionType of BaseCollectionInterface
  */
-interface TreenodeInterface extends NodeSearchableInterface, OrderedElementInterface
+interface TreenodeInterface
 {
     /**
      * @return TreeInterface<NodeIdType, array-key>
@@ -23,50 +20,55 @@ interface TreenodeInterface extends NodeSearchableInterface, OrderedElementInter
     public function getTree(): TreeInterface;
 
     /**
-     * @return TreenodeInterface<NodeIdType>|null
+     * @return NodeIdType
+     */
+    public function getNodeId(): int|string;
+
+    /**
+     * @return TreenodeInterface<NodeIdType, CollectionType>|null
      */
     public function getParent(): ?TreenodeInterface;
 
     /**
-     * @return SearchableChildrenInterface<NodeIdType, TreenodeInterface<NodeIdType>>
+     * @return CollectionType
      */
-    public function getChildren(): SearchableChildrenInterface;
+    public function getChildren(): BaseCollectionInterface;
 
     /**
      * @param NodeIdType $nodeId
-     * @return TreenodeInterface<NodeIdType>|null
+     * @return TreenodeInterface<NodeIdType, CollectionType>|null
      */
     public function getChild(int|string $nodeId): ?TreenodeInterface;
 
     /**
      * Always returns a CollectionInterface (empty if root or only child).
      *
-     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
+     * @return BaseCollectionInterface<NodeIdType, TreenodeInterface<NodeIdType, CollectionType>>
      */
-    public function getSiblings(): CollectionInterface;
+    public function getSiblings(): BaseCollectionInterface;
 
     /**
-     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
+     * @return BaseCollectionInterface<NodeIdType, TreenodeInterface<NodeIdType, CollectionType>>
      */
-    public function getAncestors(): CollectionInterface;
+    public function getAncestors(): BaseCollectionInterface;
 
     /**
-     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
+     * @return BaseCollectionInterface<NodeIdType, TreenodeInterface<NodeIdType, CollectionType>>
      */
-    public function getDescendants(): CollectionInterface;
+    public function getDescendants(): BaseCollectionInterface;
 
     /**
-     * @param TreenodeInterface<NodeIdType> $node
+     * @param TreenodeInterface<NodeIdType, CollectionType> $node
      */
     public function isChildOf(TreenodeInterface $node): bool;
 
     /**
-     * @param TreenodeInterface<NodeIdType> $node
+     * @param TreenodeInterface<NodeIdType, CollectionType> $node
      */
     public function isDescendantOf(TreenodeInterface $node): bool;
 
     /**
-     * @param TreenodeInterface<NodeIdType> $node
+     * @param TreenodeInterface<NodeIdType, CollectionType> $node
      */
     public function isAncestorOf(TreenodeInterface $node): bool;
 

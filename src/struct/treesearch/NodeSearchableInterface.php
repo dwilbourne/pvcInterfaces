@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace pvc\interfaces\struct\treesearch;
 
-use pvc\interfaces\struct\tree\collection\SearchableChildrenInterface;
-
 /**
  * Narrow interface for graph/tree search and traversal utilities.
  *
@@ -24,7 +22,7 @@ interface NodeSearchableInterface
     public function getParent(): ?NodeSearchableInterface;
 
     /**
-     * @return SearchableChildrenInterface<NodeIdType, NodeSearchableInterface<NodeIdType>>
+     * @return iterable<NodeIdType, NodeSearchableInterface<NodeIdType>>
      */
-    public function getChildren(): SearchableChildrenInterface;
+    public function getChildren(): iterable;
 }
