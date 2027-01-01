@@ -5,13 +5,15 @@ declare(strict_types=1);
 namespace pvc\interfaces\struct\tree;
 
 use pvc\interfaces\struct\collection\OrderedCollectionInterface;
+use pvc\interfaces\struct\treesearch\NodeSearchableInterface;
 
 /**
  * Public read-only contract for a node within a Tree.
  *
  * @template NodeIdType of array-key
+ * @extends NodeSearchableInterface<NodeIdType>
  */
-interface TreenodeReadOnlyInterface
+interface TreenodeReadOnlyInterface extends NodeSearchableInterface
 {
     /**
      * @return TreeInterface<NodeIdType, covariant array-key>
