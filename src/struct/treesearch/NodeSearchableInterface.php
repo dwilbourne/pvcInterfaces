@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace pvc\interfaces\struct\treesearch;
 
 /**
- * Narrow interface for graph/tree search and traversal utilities.
+ * Minimal structural contract for any node that can be traversed by tree/graph search utilities.
  *
  * @template NodeIdType of array-key
  */
@@ -26,3 +26,4 @@ interface NodeSearchableInterface
      */
     public function getChildren(): iterable;
 }
+
