@@ -2,13 +2,13 @@
 
 namespace pvc\interfaces\html\factory;
 
-use pvc\interfaces\html\dom\DomNodeInterface;
+use pvc\interfaces\html\dom\DomNodeReadOnlyInterface;
 
 interface DomNodeFactoryInterface
 {
-    public function makeElement(string $name): DomNodeInterface;
+    public function makeElement(string $name): DomNodeReadOnlyInterface;
 
-    public function makeComment(): DomNodeInterface;
+    public function makeComment(): DomNodeReadOnlyInterface;
 
-    public function makeTextNode(): DomNodeInterface;
+    public function makeTextNode(): DomNodeReadOnlyInterface;
 }

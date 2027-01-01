@@ -10,8 +10,8 @@ namespace pvc\interfaces\struct\collection;
 interface CollectionFactoryInterface
 {
     /**
-     * @param  array<TKey, TValue>  $array
+     * @param  iterable<TKey, TValue>  $array
      * @return CollectionType
      */
-    public function create(array $array = []);
+    public function create(iterable $array = []);
 }

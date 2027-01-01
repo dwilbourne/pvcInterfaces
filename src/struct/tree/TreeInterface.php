@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace pvc\interfaces\struct\tree;
 
 use pvc\interfaces\struct\collection\CollectionInterface;
-use pvc\interfaces\struct\tree\dto\TreeDtoInterface;
-use pvc\interfaces\struct\tree\dto\TreenodeDtoInterface;
+use pvc\interfaces\struct\collection\OrderedCollectionInterface;
 
 /**
- * Aggregate Root governing single-root tree topology, mutations, transfers, and hydration.
+ * Aggregate Root governing single-root tree topology, sibling ordering, mutations, and transfers.
  *
  * @template NodeIdType of array-key
  * @template TreeIdType of array-key
@@ -23,8 +22,6 @@ interface TreeInterface
 
     public function isEmpty(): bool;
 
-    public function isOrdered(): bool;
-
     /**
      * @internal
      * @return TreeFactoryInterface<NodeIdType, TreeIdType>
@@ -32,9 +29,9 @@ interface TreeInterface
     public function getTreeFactory(): TreeFactoryInterface;
 
     /**
-     * @return TreenodeInterface<NodeIdType>|null
+     * @return TreenodeReadOnlyInterface<NodeIdType>|null
      */
-    public function getRoot(): ?TreenodeInterface;
+    public function getRoot(): ?TreenodeReadOnlyInterface;
 
     /**
      * @param NodeIdType $nodeId
@@ -43,55 +40,104 @@ interface TreeInterface
 
     /**
      * @param NodeIdType $nodeId
-     * @return TreenodeInterface<NodeIdType>|null
+     * @return TreenodeReadOnlyInterface<NodeIdType>|null
      */
-    public function getNode(int|string $nodeId): ?TreenodeInterface;
+    public function getNode(int|string $nodeId): ?TreenodeReadOnlyInterface;
 
     /**
-     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
+     * Returns a flat map of all nodes in the tree keyed by NodeIdType.
+     *
+     * @return CollectionInterface<NodeIdType, TreenodeReadOnlyInterface<NodeIdType>>
      */
     public function getNodeCollection(): CollectionInterface;
 
     /**
-     * @param TreenodeInterface<NodeIdType> $node
-     *
-     * @return CollectionInterface<NodeIdType, TreenodeInterface<NodeIdType>>
+     * @param TreenodeReadOnlyInterface<NodeIdType> $node
+     * @return OrderedCollectionInterface<NodeIdType, TreenodeReadOnlyInterface<NodeIdType>>
      */
-    public function getChildrenOf(TreenodeInterface $node
-    ): CollectionInterface;
+    public function getChildrenOf(TreenodeReadOnlyInterface $node): OrderedCollectionInterface;
 
     /**
-     * Adds the root node (when $parent is null and tree is empty) or appends a child under $parent.
+     * Adds the root node (when $parent is null and tree is empty) or inserts a new child under $parent
+     * (appended at the end when $index is null, or placed at $index).
      *
      * @param NodeIdType $nodeId
-     * @param TreenodeInterface<NodeIdType>|null $parent
-     * @return TreenodeInterface<NodeIdType>
+     * @param TreenodeReadOnlyInterface<NodeIdType>|null $parent
+     * @param non-negative-int|null $index
+     * @return TreenodeReadOnlyInterface<NodeIdType>
      */
-    public function addNode(int|string $nodeId, ?TreenodeInterface $parent = null): TreenodeInterface;
+    public function appendNode(
+        int|string $nodeId,
+        ?TreenodeReadOnlyInterface $parent = null,
+        ?int $index = null
+    ): TreenodeReadOnlyInterface;
 
     /**
-     * @param TreenodeInterface<NodeIdType> $node
-     * @param TreenodeInterface<NodeIdType> $newParent
+     * Creates a new node with $nodeId and inserts it immediately before $referenceSibling.
+     *
+     * @param NodeIdType $nodeId
+     * @param TreenodeReadOnlyInterface<NodeIdType> $referenceSibling
+     * @return TreenodeReadOnlyInterface<NodeIdType>
      */
-    public function moveNode(TreenodeInterface $node, TreenodeInterface $newParent): void;
+    public function insertNodeBefore(
+        int|string $nodeId,
+        TreenodeReadOnlyInterface $referenceSibling
+    ): TreenodeReadOnlyInterface;
 
     /**
-     * @param TreenodeInterface<NodeIdType> $node
-     * @param TreenodeInterface<NodeIdType> $referenceSibling
+     * Creates a new node with $nodeId and inserts it immediately after $referenceSibling.
+     *
+     * @param NodeIdType $nodeId
+     * @param TreenodeReadOnlyInterface<NodeIdType> $referenceSibling
+     * @return TreenodeReadOnlyInterface<NodeIdType>
      */
-    public function insertNodeBefore(TreenodeInterface $node, TreenodeInterface $referenceSibling): void;
+    public function insertNodeAfter(
+        int|string $nodeId,
+        TreenodeReadOnlyInterface $referenceSibling
+    ): TreenodeReadOnlyInterface;
 
     /**
-     * @param TreenodeInterface<NodeIdType> $node
-     * @param TreenodeInterface<NodeIdType> $referenceSibling
+     * Reparents an existing $node under $newParent (appended at the end when $index is null, or placed at $index).
+     *
+     * @param TreenodeReadOnlyInterface<NodeIdType> $node
+     * @param TreenodeReadOnlyInterface<NodeIdType> $newParent
+     * @param non-negative-int|null $index
      */
-    public function insertNodeAfter(TreenodeInterface $node, TreenodeInterface $referenceSibling): void;
+    public function moveNode(
+        TreenodeReadOnlyInterface $node,
+        TreenodeReadOnlyInterface $newParent,
+        ?int $index = null
+    ): void;
 
     /**
-     * @param TreenodeInterface<NodeIdType> $node
+     * Moves an existing $node immediately before $referenceSibling (reparenting if necessary).
+     *
+     * @param TreenodeReadOnlyInterface<NodeIdType> $node
+     * @param TreenodeReadOnlyInterface<NodeIdType> $referenceSibling
+     */
+    public function moveNodeBefore(
+        TreenodeReadOnlyInterface $node,
+        TreenodeReadOnlyInterface $referenceSibling
+    ): void;
+
+    /**
+     * Moves an existing $node immediately after $referenceSibling (reparenting if necessary).
+     *
+     * @param TreenodeReadOnlyInterface<NodeIdType> $node
+     * @param TreenodeReadOnlyInterface<NodeIdType> $referenceSibling
+     */
+    public function moveNodeAfter(
+        TreenodeReadOnlyInterface $node,
+        TreenodeReadOnlyInterface $referenceSibling
+    ): void;
+
+    /**
+     * Moves an existing $node to $index within its current parent's child collection.
+     *
+     * @param TreenodeReadOnlyInterface<NodeIdType> $node
      * @param non-negative-int $index
      */
-    public function moveNodeToIndex(TreenodeInterface $node, int $index): void;
+    public function moveNodeToIndex(TreenodeReadOnlyInterface $node, int $index): void;
 
     /**
      * Permanently deletes $node from the tree and frees its resources.
@@ -101,53 +147,42 @@ interface TreeInterface
     public function deleteNode(int|string $nodeId, bool $deleteBranchOK = false): void;
 
     /**
-     * Atomically transfers $node (and its descendants) from this tree into $targetTree.
+     * Atomically transfers $node (and its descendants) from this tree into $targetTree,
+     * placing it under $targetParent at $index (or appended at the end when $index is null).
      *
-     * @param TreenodeInterface<NodeIdType> $node
+     * @param TreenodeReadOnlyInterface<NodeIdType> $node
      * @param TreeInterface<NodeIdType, TreeIdType> $targetTree
-     * @param TreenodeInterface<NodeIdType>|null $targetParent
+     * @param TreenodeReadOnlyInterface<NodeIdType>|null $targetParent
+     * @param non-negative-int|null $index
      */
     public function transferTo(
-        TreenodeInterface $node,
+        TreenodeReadOnlyInterface $node,
         TreeInterface $targetTree,
-        ?TreenodeInterface $targetParent = null
+        ?TreenodeReadOnlyInterface $targetParent = null,
+        ?int $index = null
     ): void;
 
     /**
      * @internal
-     * @param MutableTreenodeInterface<NodeIdType> $branchRoot
-     * @param TreenodeInterface<NodeIdType>|null $targetParent
+     * @param TreenodeMutableInterface<NodeIdType> $branchRoot
+     * @param TreenodeReadOnlyInterface<NodeIdType>|null $targetParent
+     * @param non-negative-int|null $index
      */
     public function validateBranchAdoption(
-        MutableTreenodeInterface $branchRoot,
-        ?TreenodeInterface $targetParent = null
+        TreenodeMutableInterface $branchRoot,
+        ?TreenodeReadOnlyInterface $targetParent = null,
+        ?int $index = null
     ): void;
 
     /**
      * @internal
-     * @param MutableTreenodeInterface<NodeIdType> $branchRoot
-     * @param TreenodeInterface<NodeIdType>|null $targetParent
+     * @param TreenodeMutableInterface<NodeIdType> $branchRoot
+     * @param TreenodeReadOnlyInterface<NodeIdType>|null $targetParent
+     * @param non-negative-int|null $index
      */
-    public function adoptBranch(MutableTreenodeInterface $branchRoot, ?TreenodeInterface $targetParent = null): void;
-
-    /**
-     * @param TreenodeInterface<NodeIdType> $node
-     * @return TreenodeDtoInterface<NodeIdType, TreeIdType>
-     */
-    public function dehydrateNode(TreenodeInterface $node): TreenodeDtoInterface;
-
-    /**
-     * @return TreeDtoInterface<NodeIdType, TreeIdType>
-     */
-    public function dehydrate(): TreeDtoInterface;
-
-    /**
-     * @param TreeDtoInterface<NodeIdType, TreeIdType> $dto
-     */
-    public function hydrate(TreeDtoInterface $dto): void;
-
-    /**
-     * @param TreenodeInterface<NodeIdType>|TreenodeDtoInterface<NodeIdType, TreeIdType> $node
-     */
-    public static function rootTest(TreenodeInterface|TreenodeDtoInterface $node): bool;
+    public function adoptBranch(
+        TreenodeMutableInterface $branchRoot,
+        ?TreenodeReadOnlyInterface $targetParent = null,
+        ?int $index = null
+    ): void;
 }

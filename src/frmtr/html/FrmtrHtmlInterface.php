@@ -3,16 +3,18 @@
 namespace pvc\interfaces\frmtr\html;
 
 use pvc\interfaces\frmtr\FrmtrGenericInterface;
-use pvc\interfaces\html\dom\DomNodeInterface;
+use pvc\interfaces\html\dom\DomNodeReadOnlyInterface;
 
 /**
- * @extends FrmtrGenericInterface<DomNodeInterface>
+ * @extends FrmtrGenericInterface<DomNodeReadOnlyInterface>
  */
 interface FrmtrHtmlInterface extends FrmtrGenericInterface
 {
     /**
      * format
-     * @param DomNodeInterface $value
+     *
+     * @param  DomNodeReadOnlyInterface  $value
+     *
      * @return string
      */
     public function format($value): string;

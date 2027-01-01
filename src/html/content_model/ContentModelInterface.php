@@ -2,16 +2,16 @@
 
 namespace pvc\interfaces\html\content_model;
 
-use pvc\interfaces\html\dom\DomNodeInterface;
+use pvc\interfaces\html\dom\DomNodeReadOnlyInterface;
 
 interface ContentModelInterface
 {
     /**
-     * @param  DomNodeInterface  $content
+     * @param  DomNodeReadOnlyInterface  $content
      *
      * @return bool
      */
-    public function canAcceptContent(DomNodeInterface $content): bool;
+    public function canAcceptContent(DomNodeReadOnlyInterface $content): bool;
 
     /**
      * getCategories

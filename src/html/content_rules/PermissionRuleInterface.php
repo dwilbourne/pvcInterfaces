@@ -3,13 +3,14 @@
 namespace pvc\interfaces\html\content_rules;
 
 use pvc\interfaces\html\content_model\ContentPermission;
-use pvc\interfaces\html\dom\DomNodeInterface;
+use pvc\interfaces\html\dom\DomNodeReadOnlyInterface;
 
 interface PermissionRuleInterface extends AbstractRuleInterface
 {
     /**
-     * @param  DomNodeInterface  $content
+     * @param  DomNodeReadOnlyInterface  $content
+     *
      * @return ContentPermission
      */
-    public function test(DomNodeInterface $content): ContentPermission;
+    public function test(DomNodeReadOnlyInterface $content): ContentPermission;
 }

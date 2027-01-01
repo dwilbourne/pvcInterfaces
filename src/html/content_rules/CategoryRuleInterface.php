@@ -3,12 +3,12 @@
 namespace pvc\interfaces\html\content_rules;
 
 use pvc\interfaces\html\content_model\ContentCategory;
-use pvc\interfaces\html\dom\DomNodeInterface;
+use pvc\interfaces\html\dom\DomNodeReadOnlyInterface;
 
 interface CategoryRuleInterface extends AbstractRuleInterface
 {
     /**
-     * @param DomNodeInterface  $content
+     * @param DomNodeReadOnlyInterface  $content
      *
      * @return array<ContentCategory>
      *
@@ -17,5 +17,5 @@ interface CategoryRuleInterface extends AbstractRuleInterface
      * categories.  The array is empty if the context does not support the
      * addition of any content categories
      */
-    public function test(DomNodeInterface $content): array;
+    public function test(DomNodeReadOnlyInterface $content): array;
 }

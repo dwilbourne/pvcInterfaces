@@ -7,11 +7,11 @@ interface DocumentInterface
     /**
      * creation methods
      */
-    public function createElement(string $name): DomNodeInterface;
+    public function createElement(string $name): DomNodeReadOnlyInterface;
 
-    public function createComment(): DomNodeInterface;
+    public function createComment(): DomNodeReadOnlyInterface;
 
-    public function createTextNode(): DomNodeInterface;
+    public function createTextNode(): DomNodeReadOnlyInterface;
 
     /**
      * tree oriented methods
@@ -30,21 +30,21 @@ interface DocumentInterface
     /**
      * @param  string  $name
      *
-     * @return array<DomNodeInterface>
+     * @return array<DomNodeReadOnlyInterface>
      */
     //public function getElementsByName(string $name): array;
 
     /**
      * @param  string  $className
      *
-     * @return array<DomNodeInterface>
+     * @return array<DomNodeReadOnlyInterface>
      */
     //public function getElementsByClass(string $className): array;
 
     /**
      * @param  string  $tagName
      *
-     * @return array<DomNodeInterface>
+     * @return array<DomNodeReadOnlyInterface>
      */
     //public function getElementsByTagName(string $tagName): array;
 
@@ -53,7 +53,7 @@ interface DocumentInterface
     /**
      * @param  string  $tagName
      *
-     * @return array<DomNodeInterface>
+     * @return array<DomNodeReadOnlyInterface>
      */
     //public function getElementsByQuerySelectorAll(string $tagName): array;
 }

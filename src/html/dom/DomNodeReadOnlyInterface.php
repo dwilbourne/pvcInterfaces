@@ -7,17 +7,17 @@ use pvc\interfaces\html\element\ElementInterface;
 use pvc\interfaces\struct\collection\BaseCollectionInterface;
 use pvc\interfaces\struct\collection\OrderedElementInterface;
 use pvc\interfaces\struct\tree\TreeInterface;
-use pvc\interfaces\struct\tree\TreenodeInterface;
+use pvc\interfaces\struct\tree\TreenodeReadOnlyInterface;
 
 /**
  * @template NodeIdType of array-key
- * @template NodeType of TreenodeInterface
+ * @template NodeType of TreenodeReadOnlyInterface
  * @template TreeIdType of array-key
  * @template TreeType of TreeInterface
  * @template CollectionType of BaseCollectionInterface
- * @extends TreenodeInterface<NodeIdType, DomNodeInterface, NodeIdType, TreeInterface, CollectionType>
+ * @extends TreenodeReadOnlyInterface<NodeIdType, DomNodeReadOnlyInterface, NodeIdType, TreeInterface, CollectionType>
  */
-interface DomNodeInterface extends ContentModelInterface, ElementInterface, OrderedElementInterface, TreenodeInterface
+interface DomNodeReadOnlyInterface extends ContentModelInterface, ElementInterface, OrderedElementInterface, TreenodeReadOnlyInterface
 {
     /**
      * hasAncestorNamed
