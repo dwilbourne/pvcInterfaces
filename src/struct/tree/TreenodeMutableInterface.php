@@ -20,7 +20,7 @@ interface TreenodeMutableInterface extends TreenodeReadOnlyInterface
     /**
      * Rebinds the node's owning tree reference (used during cross-tree transfers).
      *
-     * @param TreeInterface<NodeIdType, array-key> $tree
+     * @param TreeInterface<NodeIdType, covariant array-key> $tree
      */
     public function setTree(TreeInterface $tree): void;
 

@@ -14,7 +14,7 @@ use pvc\interfaces\struct\collection\OrderedCollectionInterface;
 interface TreenodeReadOnlyInterface
 {
     /**
-     * @return TreeInterface<NodeIdType, array-key>
+     * @return TreeInterface<NodeIdType, covariant array-key>
      */
     public function getTree(): TreeInterface;
 
