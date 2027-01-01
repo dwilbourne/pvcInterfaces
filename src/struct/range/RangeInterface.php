@@ -1,36 +1,37 @@
 <?php
 
-/**
- * @author: Doug Wilbourne (dougwilbourne@gmail.com)
- */
-
 declare(strict_types=1);
 
 namespace pvc\interfaces\struct\range;
 
 /**
- * Class RangeInterface
- * @template DataType
+ * @template RangeElementDataType of int|float
  */
 interface RangeInterface
 {
     /**
-     * setRange
-     * @param DataType $min
-     * @param DataType $max
+     * @param RangeElementDataType $min
+     * @param RangeElementDataType $max
      */
-    public function setRange($min, $max): void;
+    public function setRange(mixed $min, mixed $max): void;
 
     /**
-     * getRange
-     * @return array<DataType>
+     * @return array{RangeElementDataType, RangeElementDataType}
      */
     public function getRange(): array;
 
     /**
-     * isInRange
-     * @param DataType $x
-     * @return bool
+     * @return RangeElementDataType
+     */
+    public function getMin(): mixed;
+
+    /**
+     * @return RangeElementDataType
+     */
+    public function getMax(): mixed;
+
+    /**
+     * @param RangeElementDataType $x
      */
     public function isInRange(mixed $x): bool;
 }

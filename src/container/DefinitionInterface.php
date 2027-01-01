@@ -11,7 +11,7 @@ namespace pvc\interfaces\container;
  *
  * Other container implementations do not. (see phpdi).
  *
- * This discrepancy arises because of the PDS-11 specification which says that when you get an object
+ * This discrepancy arises because of the PSR-11 specification which says that when you get an object
  * from the container, it MAY or MAY NOT be the same instance each time.
  *
  * In my view, this is a flaw.  The PSR should define a specific behavior.  For example, if
